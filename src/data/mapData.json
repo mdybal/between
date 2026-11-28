@@ -1,14 +1,14 @@
-{
+  {
   "sessions": [
-    {
-      "id": "session-01",
-      "title": "Session 01",
-      "description": "St. James's Street Ghost investigation\nLimehous Lurker investigation"
-    },
     {
       "id": "session-00",
       "title": "Session 00",
       "description": ""
+    },
+    {
+      "id": "session-01",
+      "title": "Session 01",
+      "description": "St. James's Street Ghost investigation\nLimehous Lurker investigation"
     },
     {
       "id": "session-02",

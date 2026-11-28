@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Between: Przygotowanie do Sesji 5 (7-3-1 &amp; Okruchy Życia)</title>
+    <style>
+        :root {
+            --bg-body: #0d1219;
+            --bg-card: #151e2b;
+            --bg-card-hover: #1c2738;
+            --bg-card-inner: #0f1622;
+            --border: #233145;
+            --gold: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.25);
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --danger: #ef4444;
+            --threat: #f87171;
+            --mastermind: #c084fc;
+            --life: #38bdf8;
+            --water: #22d3ee;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            line-height: 1.5;
+            padding: 24px 16px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(180deg, #182232 0%, #121924 100%);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .title-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .orig-badge {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            margin-left: 6px;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            color: #fff;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--gold);
+            color: #fff;
+        }
+
+        .btn-gold {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.4);
+            color: var(--gold);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold);
+            color: #0d1219;
+            font-weight: 600;
+        }
+
+        /* Status Grid */
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .status-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .status-card-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .status-card-header.threat { color: var(--threat); }
+        .status-card-header.mastermind { color: var(--mastermind); }
+        .status-card-header.water { color: var(--water); }
+
+        .status-card-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .status-pill {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .status-pill.ready {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border-color: rgba(34, 197, 94, 0.4);
+            font-weight: 600;
+        }
+
+        /* Hunter Grid */
+        .hunter-bar {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        .hunter-bar-title {
+            font-weight: 600;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hunter-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hunter-name {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .hunter-condition {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        /* Section Header */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Filters Bar */
+        .filters-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--gold);
+            color: #fff;
+        }
+
+        .filter-btn.active {
+            background: var(--gold);
+            color: #0b0f15;
+            font-weight: 700;
+            border-color: var(--gold);
+        }
+
+        /* Elements List (Cards) */
+        .elements-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        details.element-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        details.element-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        details.element-card[open] {
+            border-color: var(--gold);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+        }
+
+        summary.element-summary {
+            list-style: none;
+            padding: 14px 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+            background: transparent;
+            transition: background 0.15s ease;
+        }
+
+        summary.element-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary.element-summary:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .summary-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-grow: 1;
+        }
+
+        .element-num {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--gold);
+            min-width: 52px;
+        }
+
+        .element-title {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .summary-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chevron {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+        }
+
+        details[open] .chevron {
+            transform: rotate(180deg);
+            color: var(--gold);
+        }
+
+        /* Badges */
+        .badge {
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .badge-life { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .badge-club { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .badge-threat { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .badge-water { background: rgba(6, 182, 212, 0.15); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.3); }
+        .badge-mastermind { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+        .badge-void { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
+        .element-place { font-size: 0.82rem; color: var(--gold); font-weight: 600; letter-spacing: 0.3px; }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tag { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.05); color: #94a3b8; border: 1px solid rgba(255,255,255,0.1); }
+        .element-ties { font-size: 0.84rem; color: #94a3b8; border-top: 1px dashed rgba(255,255,255,0.08); padding-top: 8px; }
+        .element-ties ul, .thread-list { margin: 4px 0 0 18px; }
+        .element-ties li, .thread-list li { margin-bottom: 3px; }
+        .element-clue { font-size: 0.86rem; background: rgba(56,189,248,0.06); border: 1px dashed rgba(56,189,248,0.35); border-radius: 6px; padding: 8px 12px; color: #cbd5e1; }
+        .element-clue strong { color: #38bdf8; }
+        .clue-use { color: #94a3b8; }
+        .element-body code { background: rgba(255,255,255,0.07); padding: 1px 5px; border-radius: 3px; font-size: 0.85em; }
+        .badge-new { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.5); font-weight: 700; }
+
+        details.element-card.card-new {
+            border-left: 3px solid #22c55e;
+        }
+
+        /* Card Content */
+        .element-body {
+            padding: 16px 20px 20px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-card-inner);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .element-blurb {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--gold);
+            padding: 10px 14px;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.92rem;
+            color: #f1f5f9;
+        }
+
+        .sensory-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .sensory-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .sensory-icon {
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .element-hook {
+            background: rgba(212, 175, 55, 0.06);
+            border: 1px dashed rgba(212, 175, 55, 0.35);
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+        }
+
+        .hook-icon {
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .hook-content strong {
+            color: var(--gold);
+        }
+
+        /* Dusk Phase Box */
+        .dusk-card {
+            background: linear-gradient(180deg, rgba(6, 182, 212, 0.08) 0%, rgba(15, 23, 42, 0.4) 100%);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .dusk-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .dusk-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dusk-badge {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .dusk-body {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .dusk-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 650px) {
+            .dusk-options {
+                grid-template-columns: 1fr;
+            }
+            .summary-left {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+        }
+
+        .dusk-option-box {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 12px;
+        }
+
+        .dusk-option-box strong {
+            color: #fff;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-top">
+                <div>
+                    <span class="title-badge">The Between • Londyn</span>
+                    <span class="orig-badge">🌿 Sesja 5 • 14 Elementów (Brak powtórzeń)</span>
+                    <h1>Przygotowanie do Sesji 5 (7-3-1)</h1>
+                    <div class="subtitle">Główny arkusz session_05.html • Kolejne zapytania dołączą sceny do tej strony</div>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-gold" id="btnExpandAll" onclick="toggleAll(true)">
+                        <span>🔽</span> Rozwiń wszystkie
+                    </button>
+                    <button class="btn" id="btnCollapseAll" onclick="toggleAll(false)">
+                        <span>🔼</span> Zwiń wszystkie
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Intro (v2) -->
+        <div class="dusk-card"><div class="dusk-header"><div class="dusk-title"><span>🧭</span> Gdzie jesteśmy</div></div><div class="dusk-body"><div>Koniec lata, żółta mgła i deszcze. Po S04: Cremorne uznane za <strong>mistyfikację</strong>, Titus w Bedlam, a Lord Richard połamał nos ordynatorowi. Ludwig ma <strong>Sczerniałą Rękę</strong> i jest związany urokiem z Abigail Simpson (ukrył ją u Chen Bao). Penelope Ladywhite wciąż zaginiona w Pustce Wheatleya. Kuchnia Hargrave House leży w gruzach, pani Applebee odeszła. Za kilka tygodni <strong>Samhain</strong>.</div><div><strong>Otwarte wątki:</strong><ul class="thread-list"><li><strong>Penelope Ladywhite</strong> i aparat Atticusa Wheatleya (Towarzystwo Obskura, kamienica z namalowanymi drzwiami) – złożoność 8</li><li><strong>Hortencia, Obert i Patrick Figg</strong> na wolności; Titus śpiewa w Bedlam; kto sprząta po ołtarzu Moc'ha?</li><li><strong>Dr Unwin</strong> (zielnik z dedykacją) i <strong>patronat Theodory nad Bedlam</strong></li><li><strong>Abigail Simpson</strong> związana z Ludwigiem; <strong>Abel Knox</strong> i liścik „Albertina za to zapłaci”; niewyjaśniona pieśń/hipnoza, której kostium z foczej skóry nie tłumaczy</li><li><strong>Theodora</strong>: wie o Georgie, słyszała jak Richard nazwał Ludwiga darmozjadem; szafirowa rękawiczka z rynsztoka przy moście</li><li>Domowe: kuchnia, brak gospodyni, Pitagoras nagle śnieżnobiały, kły słonicy nad kominkiem</li></ul></div></div></div>
+
+        <!-- Status Grid -->
+        <div class="status-grid"><div class="status-card"><div class="status-card-header mastermind"><span>👑</span> Theodora Brathwaite</div><div class="status-card-desc">Aktywne wskazówki: własność lokacji związanej z zagrożeniem, opium w Brathwaite Hall, szafirowy pokój, Umiłowany w jej planach. Pytanie (8): jak zniszczy Koronę?</div><div class="status-pill">Aktywne wskazówki: 4</div></div><div class="status-card"><div class="status-card-header threat"><span>🥩</span> Świńskie Figgle</div><div class="status-card-desc">Titus w Bedlam, reszta rodziny na wolności. Trzy pytania (złożoność 2): zwierzę Patricka, ofiary Oberta, co Hortencia chce odzyskać. Nie rozstrzygaj ich w scenach, tylko podrzucaj wskazówki.</div><div class="status-pill">Aktywne wskazówki: 1</div></div><div class="status-card"><div class="status-card-header water"><span>🌊</span> Stwór z Cremorne</div><div class="status-card-desc">W S04 rozwiązane jako mistyfikacja (dane z serwisu wciąż pokazują 'active'). Otwarte: kto i dlaczego; pieśń wabiąca nie pasuje do kostiumu.</div><div class="status-pill">Aktywne wskazówki: 7</div></div><div class="status-card"><div class="status-card-header threat"><span>📷</span> Aparat Wheatleya / Zniknięcie Penelope</div><div class="status-card-desc">Złożoność 8. Towarzystwo Obskura, 'Wonna Pustka', kamienica z namalowanymi drzwiami. Wskazówka od pawia albinosa u Ludwiga.</div></div></div>
+
+        <!-- Hunter Status Bar -->
+        <div class="hunter-bar">
+            <span class="hunter-bar-title">🩸 Aktywne Kondycje:</span>
+            <div class="hunter-item"><span class="hunter-name">Richard:</span><span class="hunter-condition">Wstrząśnienie mózgu</span></div>
+            <div class="hunter-item"><span class="hunter-name">Ludwig:</span><span class="hunter-condition">Umiłowany</span><span class="hunter-condition">Wróg dzieciarni</span></div>
+            <div class="hunter-item"><span class="hunter-name">Singh:</span><span class="hunter-condition">Zawiodłem George'a</span></div>
+            <div class="hunter-item"><span class="hunter-name">George:</span><span class="hunter-condition">Naznaczony przez wampira</span><span class="hunter-condition">Panta Rei</span></div>
+        </div>
+
+        <!-- 14 Elements -->
+        <div class="section-header">
+            <div class="section-title">🎭 Paleta 14 Elementów (Technika 7-3-1 &amp; Okruchy Życia)</div>
+            <div style="font-size: 0.82rem; color: var(--text-muted);">Kliknij nagłówek, by zwinąć/rozwinąć</div>
+        </div>
+
+        <div class="filters-bar">
+            <button class="filter-btn active" data-filter="all">Wszystkie (14)</button>
+            <button class="filter-btn" data-filter="life">Okruchy życia &amp; Londyn (5)</button>
+            <button class="filter-btn" data-filter="threat-figgs">Świńskie Figgle (3)</button>
+            <button class="filter-btn" data-filter="threat-cremorne">Stwór z Cremorne (mistyfikacja) (2)</button>
+            <button class="filter-btn" data-filter="threat-wheatley">Aparat Wheatleya / Penelope (1)</button>
+            <button class="filter-btn" data-filter="mastermind">Theodora Brathwaite (3)</button>
+
+        </div>
+
+        <div class="elements-list">
+            
+        <details class="element-card" data-num="1" data-category="life" data-id="s05-kuchnia-bez-gospodyni-i-kucharka-z-cudzego-domu" data-new="false">
+            <summary class="element-summary">
+                <div class="summary-left">
+                    <span class="element-num">☕ #1</span>
+                    <span class="element-title">Kuchnia bez gospodyni i kucharka z cudzego domu</span>
+                </div>
+                <div class="summary-right">
+                    
+                    <span class="badge badge-life">Okruch życia · Kolor + zahaczka</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </summary>
+            <div class="element-body">
+                <div class="element-place">📍 Kuchnia i wejście dla służby, Hargrave House, Belgrave Square</div>
+                <div class="element-blurb">
+                    <strong>🎬 Zarys:</strong> Po wybuchu George'a kuchnia to sadza, wyrwane rury i kocioł w kącie, w którym Singh próbuje ugotować owsiankę na spirytusówce. Przy drzwiach dla służby staje <strong>Irma Thicket</strong>, kucharka z 18 St. James's Street, pachnąca cebulą i tytoniem, z tobołkiem i listem polecającym. Nowy właściciel kamienicy, czyli agent Theodory, wyprawił ją razem z całą służbą. Irma obrzuca wzrokiem gruz, mruczy „zrobiliście to sami?” i bez pytania zakasuje rękawy.
+                </div>
+                <div class="sensory-grid">
+                    <div class="sensory-item"><span class="sensory-icon">👃</span> <strong>Węch:</strong> Zwęglona cebula i mokry popiół, a pod tym słodkawy odór przerwanej rury kanalizacyjnej.</div><div class="sensory-item"><span class="sensory-icon">👂</span> <strong>Słuch:</strong> Pazury białego Pitagorasa stukające po zalanych kafelkach i bulgot wody w ścianie.</div><div class="sensory-item"><span class="sensory-icon">✋</span> <strong>Dotyk:</strong> Tłusta, szara warstwa sadzy na zimnym mosiądzu kranu, która zostaje na palcach.</div>
+                </div>
+                
+            <div class="element-hook">
+                <span class="hook-icon">⛓️</span>
+                <div class="hook-content"><strong>Zahaczka / co dalej:</strong> Irma zna sekrety 18 St. James's, w tym wydatki na „prezenty dla świń” z ksiąg Harolda, i może je rzucić przy zupie. Ale list polecający jest zbyt gładki i pachnie lawendą z domieszką czegoś słodkiego: czy Theodora umieściła sobie kucharkę w Hargrave House, czy to zwykły splot okoliczności? Obie wersje grają, MG decyduje po reakcji graczy.</div>
+            </div>
+            
+                
+                <div class="element-ties"><strong>🧵 Wplecione w kampanię:</strong><ul><li>S04: wybuch rur zainicjowany przez George'a, odejście pani Applebee</li><li>S01–S02: 18 St. James's Street wykupiona przez Theodorę (Irma była tam kucharką, znała rodzinę Buckleyów)</li><li>NPC Irma Thicket: przesądna, rzeczowa, boi się tego, co się stało z Ginny Hess; Singh i jego umiejętność niezauważalności</li></ul></div>
+                <div class="tag-row"><span class="tag">Singh</span><span class="tag">George</span><span class="tag">Irma Thicket</span><span class="tag">Pitagoras</span></div>
+            </div>
+        </details>
+        
+
+        <details class="element-card" data-num="2" data-category="life" data-id="s05-wierszyk-o-szkockiej-i-pasozycie" data-new="false">
+            <summary class="element-summary">
+                <div class="summary-left">
+                    <span class="element-num">☕ #2</span>
+                    <span class="element-title">Wierszyk o szkockiej i pasożycie</span>
+                </div>
+                <div class="summary-right">
+                    
+                    <span class="badge badge-life">Okruch życia · Zahaczka</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </summary>
+            <div class="element-body">
+                <div class="element-place">📍 Palarnia na piętrze Towarzystwa Geograficznego, Whitehall Place</div>
+                <div class="element-blurb">
+                    <strong>🎬 Zarys:</strong> Richard wchodzi do palarni po cygara, a młodsi członkowie przerywają rozmowę w pół zdania. Kelner podaje mu rachunek za stłuczony karafkowy kryształ i kopertę od generała Barzleya, w której leży wycinek z wydrukowanej na kartce <strong>piosenki o lordzie, który kochał whisky bardziej niż buszu</strong>. Siódma zwrotka zawiera słowa „darmozjad” i „pasożyt na Hargrave”, czyli to, co powiedział Theodorze w cztery oczy. Pulsująca skroń przypomina o wstrząśnieniu mózgu, ktoś zaczyna nucić melodię.
+                </div>
+                <div class="sensory-grid">
+                    <div class="sensory-item"><span class="sensory-icon">👂</span> <strong>Słuch:</strong> Zbyt głośny śmiech w sąsiednim fotelu, urwany, gdy Richard obraca głowę.</div><div class="sensory-item"><span class="sensory-icon">👃</span> <strong>Węch:</strong> Cygara maduro, wosk do wąsów i woń torfowej szkockiej, której już nie chce czuć.</div><div class="sensory-item"><span class="sensory-icon">✋</span> <strong>Dotyk:</strong> Szorstki, tani papier ulotki, jeszcze lepki od farby drukarskiej.</div>
+                </div>
+                
+            <div class="element-hook">
+                <span class="hook-icon">⛓️</span>
+                <div class="hook-content"><strong>Zahaczka / co dalej:</strong> Rozmowa była prywatna, więc jak cytat trafił do druku? Ktoś w klubie sprzedaje plotki, ktoś słuchał pod drzwiami, albo Theodora celowo puściła tę kwestię w obieg, by poszerzyć szczelinę między Richardem a Ludwigiem. Okazja, by Richard musiał spojrzeć Ludwigowi w oczy i się przyznać, zanim Ludwig dowie się od kogoś innego.</div>
+            </div>
+            
+                
+                <div class="element-ties"><strong>🧵 Wplecione w kampanię:</strong><ul><li>S04: pijaństwo Richarda na wieczorze Theodory, stan Obiekt drwin</li><li>S04: Richard nazwał Ludwiga darmozjadem i pasożytem w prywatnej rozmowie z Theodorą</li><li>Wstrząśnienie mózgu Richarda; jego starting move Royal Explorers Club</li></ul></div>
+                <div class="tag-row"><span class="tag">Richard</span><span class="tag">Obiekt drwin</span><span class="tag">Wstrząśnienie mózgu</span><span class="tag">Ludwig</span><span class="tag">gen. Barzley</span><span class="tag">Theodora</span></div>
+            </div>
+        </details>
+        
+
+        <details class="element-card" data-num="3" data-category="life" data-id="s05-rekawiczka-dla-poczernialej-dloni" data-new="false">
+            <summary class="element-summary">
+                <div class="summary-left">
+                    <span class="element-num">☕ #3</span>
+                    <span class="element-title">Rękawiczka dla poczerniałej dłoni</span>
+                </div>
+                <div class="summary-right">
+                    
+                    <span class="badge badge-life">Okruch życia · Kolor + zahaczka</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </summary>
+            <div class="element-body">
+                <div class="element-place">📍 Pracownia rękawicznika w Burlington Arcade</div>
+                <div class="element-blurb">
+                    <strong>🎬 Zarys:</strong> Ludwig nie może dłużej chować czarnej od palców po nadgarstek dłoni w kieszeni. Singh prowadzi go do rękawicznika w Burlington Arcade, gdzie bileter w cylindrze patrzy na ludzi dłużej niż na wystawy. Rękawicznik mierzy dłoń kredą: kreda <strong>nie zostawia śladu</strong> na czarnej skórze, a w cienkim papierowym wykroju zostaje dziura, którą Ludwig czuje jako lekkie ssanie. Singh kładzie na ladzie szafirową damską rękawiczkę z rynsztoka przy moście i pyta o szew.
+                </div>
+                <div class="sensory-grid">
+                    <div class="sensory-item"><span class="sensory-icon">✋</span> <strong>Dotyk:</strong> Chłód własnej dłoni, który nie ustępuje, gdy rękawicznik rozciąga na niej miękką koźlęcą skórę.</div><div class="sensory-item"><span class="sensory-icon">👁️</span> <strong>Wzrok:</strong> Szeregi wyprasowanych rękawiczek na drewnianych kształtkach, jak ułożone ręce w kostnicy.</div><div class="sensory-item"><span class="sensory-icon">👂</span> <strong>Słuch:</strong> Ostre kliknięcie nożyc krawieckich i bicie zegara w arkadzie.</div>
+                </div>
+                
+            <div class="element-hook">
+                <span class="hook-icon">⛓️</span>
+                <div class="hook-content"><strong>Zahaczka / co dalej:</strong> Jeśli rękawicznik rozpoznał szew, to Theodora była na moście, w powozie, który minął Abla Knoxa, albo ktoś jej dał rękawiczkę. Można też zostawić to bez odpowiedzi i skupić się na tym, że skóra nie chce przylegać do dłoni Ludwiga, jakby coś w niej odmawiało bycia zakrytym.</div>
+            </div>
+            
+                <div class="element-clue"><strong>🔎 Wskazówka (Theodora Brathwaite):</strong> <em>A pair of sapphire blue opera gloves in an unusual place.</em><br><span class="clue-use">Jak podać: Rękawiczka z rynsztoka przy moście to już ten „niezwykły” kontekst. Rękawicznik rozpoznaje szew: tę parę uszył dla Theodory, a zamówienie obejmowało trzy pary, z których dwie nadal są u niego.</span></div>
+                <div class="element-ties"><strong>🧵 Wplecione w kampanię:</strong><ul><li>S04: Sczerniała Ręka Ludwiga po zmiażdżeniu fiolki krwi Zmory z Limehouse w Grand Guignol</li><li>S04: niebieska damska rękawiczka znaleziona przez Richarda w rynsztoku przy moście, gdzie ratował Abla Knoxa</li><li>Mastermind: oficjalna wskazówka o szafirowych rękawiczkach operowych; Singh i Master of Practical Matters</li></ul></div>
+                <div class="tag-row"><span class="tag">Ludwig</span><span class="tag">Singh</span><span class="tag">Sczerniała Ręka</span><span class="tag">Theodora</span><span class="tag">szafirowa rękawiczka</span></div>
+            </div>
+        </details>
+        
+
+        <details class="element-card" data-num="4" data-category="life" data-id="s05-abigail-liczy-rachunki-palarni" data-new="false">
+            <summary class="element-summary">
+                <div class="summary-left">
+                    <span class="element-num">☕ #4</span>
+                    <span class="element-title">Abigail liczy rachunki palarni</span>
+                </div>
+                <div class="summary-right">
+                    
+                    <span class="badge badge-life">Okruch życia · Kolor + zahaczka</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </summary>
+            <div class="element-body">
+                <div class="element-place">📍 Zaplecze palarni opium Chen Bao, Limehouse</div>
+                <div class="element-blurb">
+                    <strong>🎬 Zarys:</strong> Abigail Simpson, związana urokiem Ludwiga, siedzi sztywno na jedwabnej poduszce, przeglądając księgę rachunkową palarni, bo nie umie nie liczyć. Znalazła w niej błąd dwóch pensów w dostawie lampek oliwnych i nie daje Jen Johnson spokoju. Chen Bao słucha z kamienną uprzejmością. Ludwig czuje <strong>cudzą irytację jak własne swędzenie pod żebrem</strong> i nie wie, czy ma ją uspokoić, czy przeprosić. Big Bertha przynosi jej herbatę, szepcząc „dobra z niej dziewczyna, tylko bardzo głośno myśli”.
+                </div>
+                <div class="sensory-grid">
+                    <div class="sensory-item"><span class="sensory-icon">👃</span> <strong>Węch:</strong> Słodkie opium zmieszane z woskiem do podłóg i zapachem herbaty z jaśminem.</div><div class="sensory-item"><span class="sensory-icon">👂</span> <strong>Słuch:</strong> Stłumiony szelest przewracanych stron i kaszel kogoś, kto śni z otwartymi oczami.</div><div class="sensory-item"><span class="sensory-icon">👅</span> <strong>Smak:</strong> Metaliczny posmak w ustach Ludwiga, który pojawia się za każdym razem, gdy Abigail się denerwuje.</div>
+                </div>
+                
+            <div class="element-hook">
+                <span class="hook-icon">⛓️</span>
+                <div class="hook-content"><strong>Zahaczka / co dalej:</strong> Abigail zauważa na skrzyniach z towarem pieczęć, która nie powinna być na przesyłce dla małej palarni z Limehouse. Jej wychowanie księgowej wyłapuje to, co Łowcom umknęło: dostawca jest ten sam, który zaopatruje Brathwaite Hall. Jednocześnie urok Ludwiga można rozegrać na dwa sposoby: albo to niewinna więź ochronna, albo zaczyna wymagać od niego ceny.</div>
+            </div>
+            
+                
+                <div class="element-ties"><strong>🧵 Wplecione w kampanię:</strong><ul><li>S04: Ludwig rzucił na Abigail urok, rytuał wyszedł „za dobrze”, uciekł z nią do palarni</li><li>NPC Chen Bao (Jen Johnson), Big Bertha, Abigail Simpson (rzeczowa, nie lubi wielkich pomysłów ojca)</li><li>Wskazówka Theodory: opium w Brathwaite Hall, a palarnia kupuje swój towar gdzieś</li></ul></div>
+                <div class="tag-row"><span class="tag">Ludwig</span><span class="tag">Abigail Simpson</span><span class="tag">Chen Bao (Jen Johnson)</span><span class="tag">Big Bertha</span><span class="tag">Człowiek w Masce Słońca</span></div>
+            </div>
+        </details>
+        
+
+        <details class="element-card" data-num="5" data-category="life" data-id="s05-kly-pod-kominkiem-i-bialy-pies" data-new="false">
+            <summary class="element-summary">
+                <div class="summary-left">
+                    <span class="element-num">☕ #5</span>
+                    <span class="element-title">Kły pod kominkiem i biały pies</span>
+                </div>
+                <div class="summary-right">
+                    
+                    <span class="badge badge-life">Okruch życia · Kolor / klimat</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </summary>
+            <div class="element-body">
+                <div class="element-place">📍 Salon Hargrave House, kominek z trofeami Richarda</div>
+                <div class="element-blurb">
+                    <strong>🎬 Zarys:</strong> Od kiedy Pitagoras po kąpieli okazał się <strong>śnieżnobiały</strong>, nie chce jeść w kuchni ani spać w bibliotece, tylko kładzie się pod kłami słonicy nad kominkiem i zaczyna wyć o zmierzchu, nisko, jak ktoś, kto zna cudzy język. Singh poleruje kość i po ściereczce zostaje szary pył, jak z popiołu, a nie z kości. W portrecie George unosi brew, jakby chciał coś powiedzieć, ale nie wie, jak ubrać to w słowa.
+                </div>
+                <div class="sensory-grid">
+                    <div class="sensory-item"><span class="sensory-icon">👁️</span> <strong>Wzrok:</strong> Biały pies w półmroku salonu, prawie świecący, z oczami skierowanymi wprost w komin.</div><div class="sensory-item"><span class="sensory-icon">👂</span> <strong>Słuch:</strong> Niskie, długie wycie, na które odpowiada echo w kominie, nieco za późno.</div><div class="sensory-item"><span class="sensory-icon">✋</span> <strong>Dotyk:</strong> Gładka, chłodna kość kła, która w deszczowe wieczory wydaje się lekko drgać pod palcami.</div>
+                </div>
+                
+            <div class="element-hook">
+                <span class="hook-icon">⛓️</span>
+                <div class="hook-content"><strong>Zahaczka / co dalej:</strong> To kolor i niepokój, nic więcej. Gdy gracze zaczną drążyć, można dodać opcje: chłopiec z wioski Richarda jest już dorosły i płynie do Londynu, na kominku pojawia się wilgotny ślad ogromnej stopy, albo Pitagoras po prostu zna coś, co zbliża się do domu.</div>
+            </div>
+            
+                
+                <div class="element-ties"><strong>🧵 Wplecione w kampanię:</strong><ul><li>S04: Maska Przeszłości Richarda, kradzież kłów słonicy z afrykańskiej wioski, zawieszonych nad kominkiem jako trofeum</li><li>S04: Pitagoras po kąpieli w rzecznym tranie okazał się biały</li><li>Noc Samhain za kilka tygodni; George i Singh jako świadkowie domu</li></ul></div>
+                <div class="tag-row"><span class="tag">Richard</span><span class="tag">Pitagoras</span><span class="tag">George</span><span class="tag">Maska Kolonialna</span><span class="tag">Singh</span></div>
+            </div>
+        </details>
+        
+
+        <details class="element-card" data-num="6" data-category="threat-figgs" data-id="s05-sol-na-parapetach-w-bedlam" data-new="false">
+            <summary class="element-summary">
+                <div class="summary-left">
+                    <span class="element-num">🥩 #6</span>
+                    <span class="element-title">Sól na parapetach w Bedlam</span>
+                </div>
+                <div class="summary-right">
+                    
+                    <span class="badge badge-threat">Zagrożenie / Figgowie · Kolor + zahaczka</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </summary>
+            <div class="element-body">
+                <div class="element-place">📍 Oddział w Bethlem Royal Hospital (Bedlam), St George&#x27;s Fields, Southwark</div>
+                <div class="element-blurb">
+                    <strong>🎬 Zarys:</strong> Po awanturze z Unwinem w Bedlam panuje wyciszona cisza. Nowy, trzęsący się felczer prowadzi Łowców do celi Titusa, a na wszystkich parapetach oddziału leżą <strong>bloki soli, każdy z wyrytym świńskim ryjem</strong>, niby kamienie szlifowane przez godziny. Titus siedzi w kaftanie, uśmiechnięty, i zanim ktokolwiek się odezwie, chór trzech cel zaczyna cicho nucić zwrotkę o pannie młodej bez ręki. Mosiężna tablica Theodory lśni wypolerowana nad drzwiami.
+                </div>
+                <div class="sensory-grid">
+                    <div class="sensory-item"><span class="sensory-icon">👂</span> <strong>Słuch:</strong> Rytmiczne mruczenie kilku głosów, nieco przesunięte względem siebie, jak niedokładnie nastrojony chór.</div><div class="sensory-item"><span class="sensory-icon">👅</span> <strong>Smak:</strong> Słony osad na języku, choć nikt nie otworzył żadnego bloku.</div><div class="sensory-item"><span class="sensory-icon">👁️</span> <strong>Wzrok:</strong> Białe bryły soli z wyrytymi świńskimi pyskami, ułożone równo na każdym parapecie.</div>
+                </div>
+                
+            <div class="element-hook">
+                <span class="hook-icon">⛓️</span>
+                <div class="hook-content"><strong>Zahaczka / co dalej:</strong> Kto wnosi sól? Kuchnia szpitala dostaje je od dostawcy, którego nikt nie sprawdza, lub ktoś z personelu jest wyznawcą. Doktor Unwin leży w infirmerii, a Theodora jako patronka może poprosić o przeniesienie Titusa „w lepsze warunki”, czyli gdzieś, gdzie Hunterzy nie dotrą.</div>
+            </div>
+            
+                <div class="element-clue"><strong>🔎 Wskazówka (Figg&#x27;s Pigs):</strong> <em>Blocks of salt in an unusual place.</em><br><span class="clue-use">Jak podać: Bloki soli na parapetach psychiatrycznych cel, ryte w świńskie pyski. Pytanie, kto je dostarczył i kto je rzeźbi.</span></div>
+                <div class="element-ties"><strong>🧵 Wplecione w kampanię:</strong><ul><li>S04: Titus śpiewa w celi, chór chorych, dr Unwin próbował go uciszyć i został pobity przez Richarda</li><li>S04: tablica fundacyjna Bedlam z nazwiskiem Theodory Brathwaite</li><li>Figg's Pigs: oficjalna wskazówka o blokach soli w niezwykłym miejscu; Mask of the Pig</li></ul></div>
+                <div class="tag-row"><span class="tag">Titus Figg</span><span class="tag">dr Unwin</span><span class="tag">Richard</span><span class="tag">Singh</span><span class="tag">Theodora</span></div>
+            </div>
+        </details>
+        
+
+        <details class="element-card" data-num="7" data-category="threat-figgs" data-id="s05-zielnik-i-ogrodnik-z-physic-garden" data-new="false">
+            <summary class="element-summary">
+                <div class="summary-left">
+                    <span class="element-num">🥩 #7</span>
+                    <span class="element-title">Zielnik i ogrodnik z Physic Garden</span>
+                </div>
+                <div class="summary-right">
+                    
+                    <span class="badge badge-threat">Zagrożenie / Figgowie · Kolor + zahaczka</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </summary>
+            <div class="element-body">
+                <div class="element-place">📍 Chelsea Physic Garden, Swan Walk</div>
+                <div class="element-blurb">
+                    <strong>🎬 Zarys:</strong> Z kieszeni Unwina wypadł dziecięcy zielnik z dedykacją dla Hortensji. Stary ogrodnik z Chelsea Physic Garden, trzymając go lupą pod światło, drapie się po brodzie: te okazy były <strong>zebrane i zasuszone w jego własnym ogrodzie</strong>, a jeden z nich, wiciokrzew wzdłuż muru, nie rośnie nigdzie indziej w okolicy. Ktoś z ogrodu musiał uczyć małą Hortensję, a na wewnętrznej stronie okładki ręka w innym atramencie dopisała jeszcze jedno zdanie.
+                </div>
+                <div class="sensory-grid">
+                    <div class="sensory-item"><span class="sensory-icon">👃</span> <strong>Węch:</strong> Suche zioła, ziemia po deszczu i woń pergaminowych kart zielnika.</div><div class="sensory-item"><span class="sensory-icon">👁️</span> <strong>Wzrok:</strong> Płatki wiciokrzewu pod szkłem lupy, ułożone w precyzyjny wachlarz, jakby przez kogoś, kto kochał porządek.</div><div class="sensory-item"><span class="sensory-icon">✋</span> <strong>Dotyk:</strong> Kruche liście, które kruszą się pod palcami, jeśli nie zachować wyjątkowej ostrożności.</div>
+                </div>
+                
+            <div class="element-hook">
+                <span class="hook-icon">⛓️</span>
+                <div class="hook-content"><strong>Zahaczka / co dalej:</strong> Źródła S04 różnią się co do dedykacji: „Artur” (Unwin jako kochanek) albo „Tata” (ojciec). MG wybiera, a ogrodnik może potwierdzić obie wersje: ojciec Hortensji zbierał tu zioła, Unwin to uczeń, który przejął jego zielnik. Tak czy inaczej, Hortencia szukała czegoś, co pamiętała z dzieciństwa.</div>
+            </div>
+            
+                <div class="element-clue"><strong>🔎 Wskazówka (Figg&#x27;s Pigs):</strong> <em>A small book of pressed flowers; written on the inside cover: &#x27;For my little sweet one.&#x27;</em><br><span class="clue-use">Jak podać: To ten zielnik; wskazówka jest już w rękach graczy, ale ogrodnik dodaje kontekst: skąd rośliny i kto uczył Hortensję.</span></div>
+                <div class="element-ties"><strong>🧵 Wplecione w kampanię:</strong><ul><li>S04: zielnik wypadł z kieszeni dr. Unwina, dedykacja dla Hortensji (podsumowanie: „Artur”, AP: „Tata”)</li><li>Hortencia Figg: oficjalne pytanie o to, co chce odzyskać lub sobie przypomnieć</li><li>Figg's Pigs: oficjalna wskazówka o książeczce z suszonymi kwiatami i dedykacją „dla mojej słodkiej”</li></ul></div>
+                <div class="tag-row"><span class="tag">Hortencia Figg</span><span class="tag">dr Unwin</span><span class="tag">Singh</span><span class="tag">Ludwig</span></div>
+            </div>
+        </details>
+        
+
+        <details class="element-card" data-num="8" data-category="threat-figgs" data-id="s05-szewc-ktory-naprawia-cudze-obuwie" data-new="false">
+            <summary class="element-summary">
+                <div class="summary-left">
+                    <span class="element-num">🥩 #8</span>
+                    <span class="element-title">Szewc, który naprawia cudze obuwie</span>
+                </div>
+                <div class="summary-right">
+                    
+                    <span class="badge badge-threat">Zagrożenie / Figgowie · Kolor + zahaczka</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </summary>
+            <div class="element-body">
+                <div class="element-place">📍 Warsztat szewski w Borough High Street, Southwark</div>
+                <div class="element-blurb">
+                    <strong>🎬 Zarys:</strong> Szewc z Borough ma problem: co tydzień ktoś zostawia pod drzwiami zawinięty w sukno koszyk z <strong>eleganckim obuwiem do reperacji</strong>, a w koszyku zawsze leży ćwierć korony i karteczka „bez imion”. Dziś rano w koszyku były zielone pantofle taneczne damy i trzewiki oficera kolejowego, oba wyczyszczone do połysku, oba z plamami, które szewc wolałby nie nazywać. Wyciąga je spod lady drżącymi palcami i pyta, czy to nie sprawa dla policji.
+                </div>
+                <div class="sensory-grid">
+                    <div class="sensory-item"><span class="sensory-icon">👃</span> <strong>Węch:</strong> Pasta do butów, klej i wilgotna skóra, a pod nimi odrobina zjełczałej masy tłuszczowej.</div><div class="sensory-item"><span class="sensory-icon">👁️</span> <strong>Wzrok:</strong> Rząd bucików ułożonych w parach, wypolerowanych jak do gabloty.</div><div class="sensory-item"><span class="sensory-icon">👂</span> <strong>Słuch:</strong> Stuk młotka szewca, który co chwilę przerywa, żeby spojrzeć na drzwi.</div>
+                </div>
+                
+            <div class="element-hook">
+                <span class="hook-icon">⛓️</span>
+                <div class="hook-content"><strong>Zahaczka / co dalej:</strong> Koszyk jest zostawiany o świcie, więc wystarczy zasadzka. Szewc może też rozpoznać na jednej parze inicjały tancerki z teatru, co dałoby ślad w stronę Penelope. Odpowiedź na pytanie o Oberta wciąż należy do graczy.</div>
+            </div>
+            
+                <div class="element-clue"><strong>🔎 Wskazówka (Figg&#x27;s Pigs):</strong> <em>A collection of elegant footwear and hosiery for both men and women, cleaned and well-maintained, neatly arranged.</em><br><span class="clue-use">Jak podać: Kolekcja nie jest w jednej piwnicy, tylko wędruje: szewc jest jej konserwatorem. Rodzaj ofiar (eleganckie, obu płci) to część odpowiedzi na pytanie o preferencje Oberta, więc podawaj ją jako trop, nie wyrok.</span></div>
+                <div class="element-ties"><strong>🧵 Wplecione w kampanię:</strong><ul><li>S04: ubrania zamordowanych robotników znalezione za ołtarzem Moc'ha w rzeźni w Southwark</li><li>S03: Obert Figg uciekł z rodziną po aresztowaniu Titusa; D.J. Pettigrew zna rzeźnię</li><li>Figg's Pigs: oficjalna wskazówka o kolekcji eleganckiego obuwia i pończoch, dobrze utrzymanej i ułożonej w porządku</li></ul></div>
+                <div class="tag-row"><span class="tag">Obert Figg</span><span class="tag">Singh</span><span class="tag">Richard</span><span class="tag">Pettigrew</span></div>
+            </div>
+        </details>
+        
+
+        <details class="element-card" data-num="9" data-category="threat-cremorne" data-id="s05-rachunki-pana-simpsona-i-dziewczyna-ktorej-nie-m" data-new="false">
+            <summary class="element-summary">
+                <div class="summary-left">
+                    <span class="element-num">🌊 #9</span>
+                    <span class="element-title">Rachunki pana Simpsona i dziewczyna, której nie ma</span>
+                </div>
+                <div class="summary-right">
+                    
+                    <span class="badge badge-water">Zagrożenie / Cremorne · Kolor + zahaczka</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </summary>
+            <div class="element-body">
+                <div class="element-place">📍 Biuro nad kasą, Cremorne Gardens</div>
+                <div class="element-blurb">
+                    <strong>🎬 Zarys:</strong> Rano po wielkiej wpadce z potworem Thomas Simpson siedzi w biurze, <strong>obłożony wekslami</strong>, i bez końca poprawia wąsik. Abigail zniknęła, a on rozkłada ręce: nikt nie zna ogrodów jak ona. Greco, zajadający karmelki na parapecie, kręci głową: „nie zniknęła, ktoś ją trzyma na sznureczku”, i macha chudym palcem w stronę Limehouse. Singh zauważa na stosie dokumentów weksel na ogromną kwotę, zaopatrzony w niebieską pieczątkę.
+                </div>
+                <div class="sensory-grid">
+                    <div class="sensory-item"><span class="sensory-icon">👁️</span> <strong>Wzrok:</strong> Papierzyska rozrzucone po biurku, czerwone adnotacje „ZAPŁACIĆ NATYCHMIAST” wypisane różnymi pismami.</div><div class="sensory-item"><span class="sensory-icon">👅</span> <strong>Smak:</strong> Przesłodzony karmel, którym Greco częstuje wszystkich, ignorując odmowy.</div><div class="sensory-item"><span class="sensory-icon">👂</span> <strong>Słuch:</strong> Daleka muzyka karuzeli i krzyki sprzedawców, nieświadomych, że kasa jest pusta.</div>
+                </div>
+                
+            <div class="element-hook">
+                <span class="hook-icon">⛓️</span>
+                <div class="hook-content"><strong>Zahaczka / co dalej:</strong> Czy Theodora wykupiła długi Cremorne, by przejąć ogrody? To by dopasowało wskazówkę o jej własności w ramach zagrożenia. Greco może też przyznać, że widział w ogrodach coś, czego żadna maska z fok nie wyjaśnia, co zostawia otwartą drogę dla prawdziwej wersji pieśni.</div>
+            </div>
+            
+                <div class="element-clue"><strong>🔎 Wskazówka (Cremorne Gardens):</strong> <em>A stack of overdue bills.</em><br><span class="clue-use">Jak podać: Stos wekslów na biurku, wśród nich jeden z pieczątką domu bankowego powiązanego z Brathwaite Hall. Pokazuje, że upadek ogrodów był komuś na rękę.</span></div>
+                <div class="element-ties"><strong>🧵 Wplecione w kampanię:</strong><ul><li>S04: Cremorne uznane za mistyfikację, zmowa Abla Knoxa i Abigail; kłótnia Abigail z ojcem o schwytanie stwora</li><li>S04: Abigail uciekła z Ludwigiem do palarni opium</li><li>S03: Singh miał klucz do południowej bramy Cremorne; wskazówka Theodory: jej własność związana z zagrożeniem</li></ul></div>
+                <div class="tag-row"><span class="tag">Thomas Simpson</span><span class="tag">Abigail Simpson</span><span class="tag">Greco</span><span class="tag">Singh</span></div>
+            </div>
+        </details>
+        
+
+        <details class="element-card" data-num="10" data-category="threat-cremorne" data-id="s05-corka-abla-knoxa-spiewa-po-nocach" data-new="false">
+            <summary class="element-summary">
+                <div class="summary-left">
+                    <span class="element-num">🌊 #10</span>
+                    <span class="element-title">Córka Abla Knoxa śpiewa po nocach</span>
+                </div>
+                <div class="summary-right">
+                    
+                    <span class="badge badge-water">Zagrożenie / Cremorne · Zahaczka</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </summary>
+            <div class="element-body">
+                <div class="element-place">📍 Izba rybacka przy Wapping Old Stairs</div>
+                <div class="element-blurb">
+                    <strong>🎬 Zarys:</strong> Abel Knox, jednooki rybak, którego Richard wyciągnął z barierki, siedzi przy piecu z wódką i patrzy w ścianę. Za cienką przegrodą jego <strong>mała córka</strong> śpiewa lalce piosenkę w jakimś nie angielskim języku, melodię bez końca, która wciąga w sen. Abel nie wie, skąd dziewczynka ją zna. Mięknie dopiero, kiedy Richard kładzie na stole pomięty liścik: „Albertina za to zapłaci”.
+                </div>
+                <div class="sensory-grid">
+                    <div class="sensory-item"><span class="sensory-icon">👂</span> <strong>Słuch:</strong> Dziecięcy głos nucący obcą melodię, cienki i czysty, ale z dziwną pustką pod spodem.</div><div class="sensory-item"><span class="sensory-icon">👃</span> <strong>Węch:</strong> Smoła, ryby i trociny, a w tle woń drogich perfum, nieprawdopodobnych w takim miejscu.</div><div class="sensory-item"><span class="sensory-icon">✋</span> <strong>Dotyk:</strong> Szorstki drewniany stół, nasiąknięty rybim tłuszczem, i lepka butelka po ginie.</div>
+                </div>
+                
+            <div class="element-hook">
+                <span class="hook-icon">⛓️</span>
+                <div class="hook-content"><strong>Zahaczka / co dalej:</strong> Źródła S04 mówią raz „Albertina”, raz „Abigail” w groźbie, więc można ją odczytać jako zagrożenie dla córki Abla albo dla Abigail. Pieśń to przeciek: kostium z foczej skóry tłumaczy straszenie, ale nie wyjaśnia, dlaczego dzieci w Wapping śpiewają coś, co zwabiło ludzi na koniec pomostu.</div>
+            </div>
+            
+                <div class="element-clue"><strong>🔎 Wskazówka (Cremorne Gardens):</strong> <em>A girl singing an unusual song.</em><br><span class="clue-use">Jak podać: Albertina (córka, siostrzenica albo nazwa łodzi, MG ustala) śpiewa pieśń, której nikt jej nie uczył.</span></div>
+                <div class="element-ties"><strong>🧵 Wplecione w kampanię:</strong><ul><li>S04: Richard uratował Abla Knoxa na moście; liścik z groźbą pod adresem Albertiny; Abel wyglądał na zahipnotyzowanego</li><li>S03: zakład Singha z Ablem o schwytanie bestii; Abel w świetle S04 współpracował przy mistyfikacji</li><li>Cremorne: oficjalne wskazówki o dziewczynie śpiewającej niezwykłą pieśń i o notatce „Albertina za to zapłaci”</li></ul></div>
+                <div class="tag-row"><span class="tag">Abel Knox</span><span class="tag">Albertina</span><span class="tag">Richard</span><span class="tag">pieśń</span></div>
+            </div>
+        </details>
+        
+
+        <details class="element-card" data-num="11" data-category="threat-wheatley" data-id="s05-fotografia-ktora-codziennie-podchodzi-blizej" data-new="false">
+            <summary class="element-summary">
+                <div class="summary-left">
+                    <span class="element-num">📷 #11</span>
+                    <span class="element-title">Fotografia, która codziennie podchodzi bliżej</span>
+                </div>
+                <div class="summary-right">
+                    
+                    <span class="badge badge-void">Zagrożenie / Wheatley · Kolor + zahaczka</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </summary>
+            <div class="element-body">
+                <div class="element-place">📍 Salonik poranny Hargrave House</div>
+                <div class="element-blurb">
+                    <strong>🎬 Zarys:</strong> Beulah Thrum od dwóch dni nie odchodzi od Hargrave House, śpi na kanapie i ściska zdjęcie Penelope w fosforyzującej aurze. Singh podaje jej herbatę i zauważa to, czego ona boi się powiedzieć: <strong>na zdjęciu Penelope stoi coraz bliżej obiektywu</strong>. Rano była w tle sali, dziś wypełnia pół kadru, z rozmytą twarzą pochyloną w stronę patrzącego. Ludwig, z czarną dłonią w rękawiczce, czuje, że fotografia pachnie violetą i czymś słodszym.
+                </div>
+                <div class="sensory-grid">
+                    <div class="sensory-item"><span class="sensory-icon">👃</span> <strong>Węch:</strong> Słodki, kwiatowy zapach, który trudno nazwać, tak jakby woń z „Wonnej Pustki” przeciekała przez emulsję.</div><div class="sensory-item"><span class="sensory-icon">👁️</span> <strong>Wzrok:</strong> Zielonkawa poświata wokół sylwetki aktorki, mocniejsza w ciemniejszym pokoju.</div><div class="sensory-item"><span class="sensory-icon">✋</span> <strong>Dotyk:</strong> Zimny, śliski karton, na którym palce zostawiają ślady wilgoci, choć zdjęcie jest suche.</div>
+                </div>
+                
+            <div class="element-hook">
+                <span class="hook-icon">⛓️</span>
+                <div class="hook-content"><strong>Zahaczka / co dalej:</strong> Jeśli fotografia „zbliża się” z każdym dniem, rośnie presja czasu: do Samhain Penelope może dotknąć obiektywu z drugiej strony. Beulah może też przyznać, że sama pozowała do tej samej sesji i uciekła, zanim aparat zadziałał. Tego jeszcze nikt jej nie zapytał.</div>
+            </div>
+            
+                
+                <div class="element-ties"><strong>🧵 Wplecione w kampanię:</strong><ul><li>S04: Beulah przyszła do Hargrave House z wieścią o zniknięciu Penelope Ladywhite; Towarzystwo Obskura i aparat Wheatleya</li><li>S04: wizja Ludwiga od pawia albinosa związana z Pustką i zaginięciem Penelope</li><li>S04: wskazówka o kamienicy ze złudzeniem optycznym i namalowanymi drzwiami</li></ul></div>
+                <div class="tag-row"><span class="tag">Beulah Thrum</span><span class="tag">Penelope Ladywhite</span><span class="tag">Singh</span><span class="tag">Ludwig</span><span class="tag">Atticus Wheatley</span></div>
+            </div>
+        </details>
+        
+
+        <details class="element-card" data-num="12" data-category="mastermind" data-id="s05-pudelko-z-szafirowa-wstazka-dla-ludwiga" data-new="false">
+            <summary class="element-summary">
+                <div class="summary-left">
+                    <span class="element-num">💎 #12</span>
+                    <span class="element-title">Pudełko z szafirową wstążką dla Ludwiga</span>
+                </div>
+                <div class="summary-right">
+                    
+                    <span class="badge badge-mastermind">Mastermind · Zahaczka</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </summary>
+            <div class="element-body">
+                <div class="element-place">📍 Próg Hargrave House, Belgrave Square</div>
+                <div class="element-blurb">
+                    <strong>🎬 Zarys:</strong> Rano na progu leży <strong>płaskie pudełko obwiązane szafirową wstążką</strong>, zaadresowane stanowczym, kobiecym pismem do Pana Ludwiga Virchowa. Posłańca nie widział nikt, ale Pitagoras obwąchuje je z drżeniem. Do wstążki przypięty jest bilet: „Pan Richard ma rację co do jednego: nikt nie utrzymuje darmozjadów za darmo. Proszę wpaść na herbatę. T.B.”. Singh trzyma pudełko w dwóch palcach, jakby miało zaraz zamilknąć.
+                </div>
+                <div class="sensory-grid">
+                    <div class="sensory-item"><span class="sensory-icon">👁️</span> <strong>Wzrok:</strong> Głęboki szafir wstążki, tak nasycony, że sąsiednie kolory wydają się wyblakłe.</div><div class="sensory-item"><span class="sensory-icon">✋</span> <strong>Dotyk:</strong> Ciężki, gładki papier pudełka z wytłoczoną chorągiewką i ukrytym, chłodnym wzorem.</div><div class="sensory-item"><span class="sensory-icon">👂</span> <strong>Słuch:</strong> Cichutkie, regularne stukanie wewnątrz pudełka, które ustaje, gdy ktoś się zbliża.</div>
+                </div>
+                
+            <div class="element-hook">
+                <span class="hook-icon">⛓️</span>
+                <div class="hook-content"><strong>Zahaczka / co dalej:</strong> Prezent pokazuje, że Theodora słyszy, co się mówi o Ludwigu, i gra na nożyce między nim a Richardem. Zaproszenie na herbatę może zostać odrzucone, albo Ludwig pójdzie tam sam, bo wie, że ma rację w jednym: że to on jest dla niej ważny.</div>
+            </div>
+            
+                <div class="element-clue"><strong>🔎 Wskazówka (Theodora Brathwaite):</strong> <em>A gift box tied with a sapphire blue ribbon; inside is (pick one: something sweet, something expensive, something bloody, something shocking, something else).</em><br><span class="clue-use">Jak podać: MG wybiera zawartość: <strong>coś słodkiego</strong> (marcepan w kształcie dłoni), <strong>coś drogiego</strong> (czek na utrzymanie), <strong>coś krwawego</strong> (flakon z krwią wampira, którą Ludwig zniszczył) lub <strong>coś szokującego</strong> (rękawiczka na jego czarną dłoń).</span></div>
+                <div class="element-ties"><strong>🧵 Wplecione w kampanię:</strong><ul><li>S04: Richard w pijackim wyznaniu nazwał Ludwiga darmozjadem i pasożytem w rozmowie z Theodorą</li><li>Mastermind: oficjalna wskazówka o pudełku z szafirową wstążką; wskazówka o Umiłowanym w planach Theodory (Ludwig ma Umiłowany)</li><li>S03: sen Ludwiga o szafirowogardłej Theodorze („to ciebie będę potrzebować”)</li></ul></div>
+                <div class="tag-row"><span class="tag">Ludwig</span><span class="tag">Theodora</span><span class="tag">Richard</span><span class="tag">Umiłowany</span><span class="tag">Singh</span></div>
+            </div>
+        </details>
+        
+
+        <details class="element-card" data-num="13" data-category="mastermind" data-id="s05-nowa-tabliczka-na-zaplombowanej-rzezni" data-new="false">
+            <summary class="element-summary">
+                <div class="summary-left">
+                    <span class="element-num">💎 #13</span>
+                    <span class="element-title">Nowa tabliczka na zaplombowanej rzeźni</span>
+                </div>
+                <div class="summary-right">
+                    
+                    <span class="badge badge-mastermind">Mastermind · Zahaczka</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </summary>
+            <div class="element-body">
+                <div class="element-place">📍 Zaplombowana rzeźnia Figg&#x27;s Pigs, Southwark</div>
+                <div class="element-blurb">
+                    <strong>🎬 Zarys:</strong> Inspektor Pettigrew stoi pod rzeźnią, pykając fajkę, z miną człowieka, który nie lubi, co mu każą robić. Na zaplombowanych drzwiach wisi już <strong>błyszcząca mosiężna tabliczka</strong>: „Brathwaite Hall Estates, nieruchomość do dzierżawy”. W środku krypta jest wyczyszczona do gołej posadzki, bez śladu po ołtarzu, który Richard zniszczył kilka dni temu. Pettigrew mówi tylko tyle: „rozkaz przyszedł z góry, w jedną noc”.
+                </div>
+                <div class="sensory-grid">
+                    <div class="sensory-item"><span class="sensory-icon">👃</span> <strong>Węch:</strong> Chlorowa woda i świeża farba, a pod nimi odległy, słodkawy zapach starej krwi.</div><div class="sensory-item"><span class="sensory-icon">👁️</span> <strong>Wzrok:</strong> Nowa, polerowana mosiądzem tabliczka na poczerniałych od lat deskach drzwi.</div><div class="sensory-item"><span class="sensory-icon">👂</span> <strong>Słuch:</strong> Stukanie fajki Pettigrewa o framugę i dalekie bydlęce ryki z targu.</div>
+                </div>
+                
+            <div class="element-hook">
+                <span class="hook-icon">⛓️</span>
+                <div class="hook-content"><strong>Zahaczka / co dalej:</strong> Ktoś posprzątał krypcie szybciej niż policja mogła ją zbadać. Albo Theodora zabezpiecza dowody, albo ukrywa miejsce, w którym Figgowie jeszcze wrócą. Pettigrew, który nie lubi Łowców, może jednak szepnąć, że <strong>nie dostał nakazu</strong> i ktoś otworzył kłódkę kluczem, nie wyłamując jej.</div>
+            </div>
+            
+                
+                <div class="element-ties"><strong>🧵 Wplecione w kampanię:</strong><ul><li>S03: Pettigrew aresztował Titusa Figga w Cremorne; zna rodzinę i rzeźnię</li><li>S04: ołtarz Moc'ha w krypcie zniszczony przez Richarda, wizja ślubu Hortensji</li><li>Mastermind: aktywna wskazówka o własności Theodory w miejscu związanym z zagrożeniem; patronat nad Bedlam</li></ul></div>
+                <div class="tag-row"><span class="tag">D.J. Pettigrew</span><span class="tag">Richard</span><span class="tag">Theodora</span><span class="tag">Figg&#x27;s Pigs</span><span class="tag">George</span></div>
+            </div>
+        </details>
+        
+
+        <details class="element-card" data-num="14" data-category="mastermind" data-id="s05-portret-nad-prochownia" data-new="false">
+            <summary class="element-summary">
+                <div class="summary-left">
+                    <span class="element-num">💎 #14</span>
+                    <span class="element-title">Portret nad prochownią</span>
+                </div>
+                <div class="summary-right">
+                    
+                    <span class="badge badge-mastermind">Mastermind · Kolor + zahaczka</span>
+                    <span class="chevron">▼</span>
+                </div>
+            </summary>
+            <div class="element-body">
+                <div class="element-place">📍 Mesa oficerska w Greenwich</div>
+                <div class="element-blurb">
+                    <strong>🎬 Zarys:</strong> Admirał Bingley-Green, od którego Richard dostał obrotową wyrzutnię dębowych kołków, zaprasza go na kolację do Greenwich, <strong>żeby usłyszeć, jak broń sprawdziła się na wampirze</strong>. W mesie oficerskiej wisi portret Theodory Brathwaite w szafirowej sukni. Wisi nad drzwiami do prochowni, a oficerowie wznoszą za nią toast, stukając szablami w stół. „Królowa Barbadosu i Marynarki”, mówi ktoś, trochę za głośno.
+                </div>
+                <div class="sensory-grid">
+                    <div class="sensory-item"><span class="sensory-icon">👂</span> <strong>Słuch:</strong> Stukot szabli o dębowy stół i chóralne „za Barbados!”, które brzmi jak odruch, a nie żart.</div><div class="sensory-item"><span class="sensory-icon">👃</span> <strong>Węch:</strong> Smoła, rum i stary dąb, a od drzwi prochowni suchy, mineralny zapach siarki.</div><div class="sensory-item"><span class="sensory-icon">👁️</span> <strong>Wzrok:</strong> Portret Theodory, wiszący niżej niż jest wygodnie, tak by każdy wchodzący musiał schylić głowę.</div>
+                </div>
+                
+            <div class="element-hook">
+                <span class="hook-icon">⛓️</span>
+                <div class="hook-content"><strong>Zahaczka / co dalej:</strong> Admirał mimochodem wspomina, że ktoś z Brathwaite Hall dopytywał w arsenale o <strong>drugi egzemplarz takiej wyrzutni</strong>, i że zamówienie przeszło bez jednego podpisu. Jeśli gracze zaczną drążyć, można zasugerować, że marynarka jest już w kieszeni Theodory. Jeśli nie, zostaje to ponury żart oficerów.</div>
+            </div>
+            
+                <div class="element-clue"><strong>🔎 Wskazówka (Theodora Brathwaite):</strong> <em>A portrait of Mrs. Brathwaite in an unusual place.</em><br><span class="clue-use">Jak podać: Portret wiszący nad drzwiami prochowni to ten niezwykły kontekst. Można wzmocnić go drugą wskazówką o marynarce, jeśli gracze zaczną dopytywać o admiralicję.</span></div>
+                <div class="element-ties"><strong>🧵 Wplecione w kampanię:</strong><ul><li>S03: wyrzutnia dębowych kołków admirała Bingley-Greena, którą Richard zabił Zmorę z Limehouse</li><li>S04: Theodora przedstawiła się jako „Królowa Barbadosu”, dawna korsarka ułaskawiona przez młodą królową</li><li>Mastermind: oficjalne wskazówki o portrecie w niezwykłym miejscu i o kontroli nad Royal Navy</li></ul></div>
+                <div class="tag-row"><span class="tag">Richard</span><span class="tag">admirał Bingley-Green</span><span class="tag">Theodora</span><span class="tag">George</span></div>
+            </div>
+        </details>
+        
+        </div>
+
+        
+
+        <footer>
+            The Between TTRPG • Wygenerowano przez <code>session_prep.py</code> • Metoda 7-3-1 (Jason Cordova)<br>
+            Łącznie scen w kampanii: 112 • Sceny sesji 5 pisane indywidualnie pod kampanię
+        </footer>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'the_between_prep_session_' + 5;
+
+        function toggleAll(expand) {
+            document.querySelectorAll('details.element-card').forEach(function(detail) {
+                detail.open = expand;
+            });
+            saveState();
+        }
+
+        function saveState() {
+            const state = {};
+            document.querySelectorAll('details.element-card').forEach(function(detail) {
+                const num = detail.getAttribute('data-num');
+                state[num] = detail.open;
+            });
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch(e) {}
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const state = JSON.parse(raw);
+                    document.querySelectorAll('details.element-card').forEach(function(detail) {
+                        const num = detail.getAttribute('data-num');
+                        const isNew = detail.getAttribute('data-new') === 'true';
+                        if (isNew) {
+                            detail.open = true;
+                        } else if (state[num] !== undefined) {
+                            detail.open = state[num];
+                        }
+                    });
+                    return;
+                }
+            } catch(e) {}
+            document.querySelectorAll('details.element-card').forEach(function(detail, idx) {
+                const isNew = detail.getAttribute('data-new') === 'true';
+                detail.open = isNew || (idx < 3);
+            });
+        }
+
+        document.querySelectorAll('details.element-card').forEach(function(detail) {
+            detail.addEventListener('toggle', saveState);
+        });
+
+        // Obsługa filtrów kategorii
+        document.querySelectorAll('.filter-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                document.querySelectorAll('details.element-card').forEach(function(card) {
+                    const cat = card.getAttribute('data-category');
+                    if (filter === 'all' || cat === filter) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        loadState();
+    </script>
+</body>
+</html>
