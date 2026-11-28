@@ -1,5 +1,6 @@
 import { getCharactersEn } from '../src/data/characters_en.js'
 import { getThreatsEn } from '../src/data/threats_en.js'
+import { getSessionsEn } from '../src/data/sessions_en.js'
 import { errorResponse, handleOptions, jsonResponse } from './_shared.js'
 
 export const runtime = 'edge'
@@ -8,6 +9,7 @@ export function GET(): Response {
   try {
     const characters = getCharactersEn()
     const threats = getThreatsEn()
+    const sessions = getSessionsEn()
 
     const endpoints = [
       {
@@ -42,9 +44,25 @@ export function GET(): Response {
       },
       {
         method: 'GET',
+        path: '/api/sessions',
+        description:
+          'All sessions (actual play) merged from src/data/sessions.ts and src/data/sessions_en.ts, including scenes. Text fields may contain a small safe subset of HTML.',
+        shape: '{ generatedAt, count, sessions: Session[] }',
+      },
+      {
+        method: 'GET',
+        path: '/api/sessions/{id}',
+        description:
+          'A single session by id (e.g. session-01), merged. Returns 404 if the id is unknown.',
+        shape: '{ generatedAt, session: Session }',
+        errors: { '404': '{ error: "Session not found: <id>" }' },
+      },
+      {
+        method: 'GET',
         path: '/api/data',
-        description: 'Combined payload with characters and threats in one response.',
-        shape: '{ generatedAt, characters: { count, items }, threats: { count, items } }',
+        description: 'Combined payload with characters, threats and sessions in one response.',
+        shape:
+          '{ generatedAt, characters: { count, items }, threats: { count, items }, sessions: { count, items } }',
       },
       {
         method: 'GET',
@@ -80,11 +98,14 @@ export function GET(): Response {
         allThreats: '/api/threats',
         singleThreat: '/api/threats/limehouse-lurker',
         mastermind: '/api/threats/mastermind-conspiracy',
+        allSessions: '/api/sessions',
+        singleSession: '/api/sessions/session-01',
         combined: '/api/data',
       },
       sampleIds: {
         characters: characters.map((c) => c.id),
         threats: threats.map((t) => t.id),
+        sessions: sessions.map((s) => s.id),
       },
     })
   } catch (err) {

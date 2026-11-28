@@ -1,5 +1,5 @@
-import { sessions } from './sessions'
-import type { Session, Scene, HtmlString } from '@/types'
+import { sessions } from './sessions.js'
+import type { Session, Scene, HtmlString } from '../types'
 
 /**
  * English session text data.
