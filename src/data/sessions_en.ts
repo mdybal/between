@@ -330,6 +330,117 @@ export const sessionsEn: SessionText[] = [
         ],
       },
     ],
+  },
+  {
+    id: 'session-05',
+    title: 'The Siren\'s Song and the Sapphire Signet',
+    summary:
+      `The mystery of the Creature of Cremorne Gardens cracks open: there was no Triton, only a costume – and a siren inside it. Abigail Simpson covered her tracks with hypnosis and, behind Thomas Simpson's back, prepared to sell the gardens to Theodora Brathwaite. Speaking the truth aloud severs Ludwig's bond with the siren, leaving him heartbroken. In the sapphire room Ludwig and Singh wreck the deal, while Lord Richard carries a genuine fragment of a stele bearing the image of the Wheatley Camera out of the Societas Obscura. The siren moves into Hargrave House. The following days bring new shadows: faceless women in Whitechapel, a cat-boy, an all-too-feverish professor and Obert Figg in Theodora's service. The Hunters resolve that next time they will strike at her directly.`,
+    scenes: [
+      {
+        label: 'Scales Beneath the Costume',
+        phase: 'Dusk',
+        prose: [
+          `Dusk found the Hunters over a table strewn with notes. The case of the Creature of Cremorne Gardens looked like a neat hoax – fish oil, rubber and greed – but the costume concealed a deeper truth. Glowing eyes beneath the promenade. Witnesses waking at the end of the pier with a void where their memories should be. Abel Knox, the one-eyed harpooner, twice driven towards the currents of the Thames. Hypnosis so pure could have only one source. A siren.`,
+          `A note from Beulah's coat revealed that Simon was having an affair with Abigail. The quarrel overheard through the hedge suddenly made sense: Thomas Simpson wanted to catch the Triton and exhibit it for a fee, and Abigail objected – because she was the Triton. Nor was she his daughter; she had beguiled the old man and played the child he never had. The legend raised the value of the gardens, and the buyer was Theodora Brathwaite.`,
+          `To speak the truth aloud, each of them reached back to a day when they had been happy:
+<ul>
+<li> <strong>Ludwig</strong> stepped off the train onto a Berlin platform, on the threshold of the college of his dreams, while a red balloon floated above the rooftops.</li>
+<li> <strong>Lord Richard</strong> stood at the lectern of the Royal Explorers Club among the trophies of his expedition to the source of the Nile.</li>
+<li> <strong>Singh</strong>, in a gentlemen's club, received a telegram announcing the death of his father the maharaja, and said: <em>"Gentlemen, today the drinks are on me"</em></li>
+<li> <strong>Sir George</strong>, a young 17th-century magician, saw a silent image of King James in a bowl of quicksilver. <em>Next time</em>, he promised himself, <em>I will summon the sound.</em></li></ul>`,
+          `The truth was spoken: Abigail Simpson is a siren who wanted to sell Cremorne Gardens to Theodora for the highest possible price.`
+        ],
+      },
+      {
+        label: 'The Severed Thread',
+        phase: 'Night',
+        prose: [
+          `At that very moment Ludwig doubled over. The bond with Abigail, which he himself had tied with a ritual, snapped, leaving a cold, physical emptiness. Its last echo showed him an image: the opium den, a curtain, Abigail's yellow shoe peeking from beneath it – and beside her the Man in the Sun Mask.`,
+          `The Hunters split up. Ludwig and Singh set off for Chen Bao's opium den, where Ludwig had left the siren, to confront her. Lord Richard and Sir George, incorporeal that night, followed the trail of the Wheatley Camera and the missing Penelope Levy – to the Societas Obscura, a club where things were photographed that ought never to be photographed.`
+        ],
+      },
+      {
+        label: 'The Sapphire Room',
+        phase: 'Night',
+        prose: [
+          `When Ludwig did not find Abigail in the room where he had left her, he guessed at once where she might have vanished. He pointed Singh to the curtains of one of the booths. Singh drew the curtain aside with the blade from his cane. In the smoke sat the Man in the Sun Mask.`,
+          `<em>"Ah, my favourite clairvoyant Ludwig,"</em> he greeted him. <em>"Your beloved had other business to attend to. Would you care to join her?"</em> The smoke arranged itself into the shape of a siren. When the Hunters blinked, they were suddenly sitting in a sapphire room, across from Abigail and Theodora Brathwaite, who were bent over the deed of sale for the gardens.`,
+          `Ludwig, his broken heart written all over his face, said that by giving herself to Theodora the siren was trading one bondage for another. The pen hovered over the paper. For the first time the Hunters saw Theodora lose her composure. Her servant Higgins entered the room – a skeleton in a brown suit with a horse-like face – and clamped his bony fingers on Ludwig's shoulder.`,
+          `Singh kept his cool and slipped his explosive pocket watch into Higgins's breast pocket. The detonation made the room drain away like water from a bathtub, and the explosion flattened Higgins. Theodora shielded herself with her hand – and on it gleamed the signet ring of Singh's family. What Singh felt was not that she had stolen it, but that it belonged to her.`,
+          `Back in the den, the Man in the Sun Mask sighed, offended: <em>"I spent the whole evening setting the mood here. So, how did the negotiations go?"</em>`
+        ],
+      },
+      {
+        label: 'The Painted Door',
+        phase: 'Night',
+        prose: [
+          `The door to the Societas Obscura, not far from Parliament, turned out to be painted on a wall. George sank into the paint, trembling at the thought that the Void that had swallowed Penelope waited on the other side. He made it through – but the journey through the plaster took surprisingly long. Still, he found a hidden lock and let his companion inside.`,
+          `The club was a den of decadence: an African room with grandees dressed in leopard skins, an artificial jungle, photographs that would make a respectable household faint. The Lord did not leave unscathed – since that night, photographs capable of ruining his reputation have been circulating around London. But in the Egyptian room, among cardboard columns and a stuffed camel, the explorer's eye spotted a fragment of a genuine ancient Egyptian stele. Among the hieroglyphs was carved the Wheatley Camera. A bottle of wine and a talent for drawing attention to himself were enough for the stone to leave the club under his coat.`,
+          `A wine-loosened nobleman also let slip that after the masked ball Theodora held in 1857, a schism arose between her and Queen Victoria. Since that night the Queen has set a course for piety, and the two women have become enemies.`,
+          `Sir George, meanwhile, drifted through the walls and watched. Voyeurism had always been his weakness – and that night he gave himself over to it completely.`
+        ],
+      },
+      {
+        label: 'A Siren Under Hargrave\'s Roof',
+        phase: 'Dawn',
+        prose: [
+          `In the opium den a decision was made: Abigail would not be punished, but would become an ally. Ludwig touched her face and felt nothing. The siren swore to answer the house's call, and the Man in the Sun Mask announced that he was in the Hunters' debt, then drew on his pipe and fell asleep.`,
+          `The Cremorne Gardens case was closed. A siren joined Hargrave House.`,
+          `The days passed lazily. A new housekeeper, Irma Thicket, bustled about at breakfast – no one remembered who had brought her in.`
+        ],
+      },
+      {
+        label: 'The Girl Without a Face',
+        phase: 'Day',
+        prose: [
+          `<em>"It's started again,"</em> Chen greeted Ludwig. In Whitechapel, children playing hopscotch were singing a counting rhyme about Sally No Face. The washerwoman Clara had been found with her face cut away as neatly as if by a surgeon; rumour spoke of two, perhaps three similar victims. Ludwig decided to visit his college and sound out the physicians there.`,
+          `At the department of surgery he was greeted by Dr. Aleksander Van Cleef, professor of anatomy and former surgeon – who was nonetheless offended that his student had neglected him. Ludwig invited him to the opium den by way of apology. Over Singh's cigars, the professor relaxed with every puff of smoke.`,
+          `<em>"My dear Ludwig, everyone in the medical community has already heard about this affair,"</em> he said with an eagerness ill-suited to the subject. <em>"Removing a face requires rare skill and the right tools. And it seems there is only one place where one can obtain them."</em> He handed Ludwig an invitation to a private exhibition of surgical instruments at the Crystal Palace – instruments from the Far East, imported for the first time in two decades, ever since the Queen imposed duties on them in her war with Theodora.`
+        ],
+      },
+      {
+        label: 'The Nest on the Chimney',
+        phase: 'Day',
+        prose: [
+          `The oldest case of Hargrave House – the Figg family – demanded closure. Lord Richard and Singh visited Lawrence Chesterfield's orphanage; a few pounds and a handful of paste jewellery loosened the children's tongues. Everyone remembered "the strange boy". Since they locked up his father, he had moved north of the Thames, bitten off little Tom's ear, and for a while lived in a great nest on the chimney of a cotton mill – but last week he had moved out.`,
+          `Patrick no longer thought he was a bird. Dead rats, a bed of rags and clawed gloves suggested that he was now a cat. The Hunters also concluded that Obert chooses victims dressed in red, drugs them with opium supplied by Theodora and pickles parts of their bodies. Hortencia, meanwhile, had lost her innocence – or perhaps a sweetheart from before her marriage to Titus. The Hunters of Hargrave House were closing in on their quarry, but the game was still dangerous.`
+        ],
+      },
+      {
+        label: 'The Epauletted Arm',
+        phase: 'Dusk',
+        prose: [
+          `Ludwig asked Singh, who was tidying up, whether he missed the days when he was a master. <em>"Better not to dwell on it, or the heart may break,"</em> Singh replied.`,
+          `In the parlour Beulah wept over a photograph: <em>"My Penelope is leaving."</em> In the picture taken with the Wheatley Camera, Penelope stood further away than before, and in the corner an arm had appeared in an officer's uniform with epaulettes. Lord Richard was certain it was his own uniform. He considered stepping into the photograph. Perhaps not today. Penelope no longer belongs to this world – but as long as she is in the photograph, she can be found.`,
+          `Sir George wanted to play a little prank on Irma, the new cook, but the stairs to the kitchen had been strewn with salt. So he appeared to her as a head on a platter. Irma screamed, but did not drop the tray. <em>"Madmen,"</em> she muttered. <em>"Nothing but madmen."</em>`
+        ],
+      },
+      {
+        label: `A Dream of Moc'h`,
+        phase: 'Night',
+        prose: [
+          `To grasp the truth about the Figgs, the Hunters looked into the eyes of the swine god. Each of them dreamt of Moc'h and of a sacrifice, and the dreams tangled together. In one, an heir returning to his father's throne had to offer a child to a bloody god – <em>we ate that child.</em> In another, Moc'h recruited the dreamer and then tore him open above the heart on a silver platter, leaving nothing but shame. In the third, a hunt was under way for a tiger – the ancient form of the god, whose head ended up in London.`,
+          `On waking, they knew where to look for Hortencia Figg. They could capture her or destroy her.`
+        ],
+      },
+      {
+        label: 'The Sapphire Glove',
+        phase: 'Night',
+        prose: [
+          `That night a cart bearing the sign <em>Figg's Pigs</em>, dripping with blood, stopped in the lamplight beneath Parliament. Obert Figg held the reins. A second carriage pulled up alongside, and from it emerged a hand in a sapphire glove.`,
+          `<em>"A good friend of your mother's served me faithfully,"</em> said Theodora, <em>"but I have recently lost his services. In return, your god will have many more opportunities."</em>`,
+          `Obert agreed.`
+        ],
+      },
+      {
+        label: 'The Trophy Room',
+        phase: 'Night',
+        prose: [
+          `The Hunters stayed home and set up a Trophy Room: the Egyptian stele, the elephant's tusks, the Triton's costume and fin, the pygmy heads – alongside relics of Hunters past. A jaw from 1525, torn by Thomas Stapleton from a vampire, Anne Boleyn. A melted crucifix from Edward VI's failed exorcism. A death-heralding harp with which Ravena Silverthang defeated the Faerie Queen – before she herself, drunk on power, had to be stopped by other Hunters. Every trophy was a victory. Some were also a gravestone.`
+        ],
+      },
+    ],
   }
 ]
 

@@ -31,7 +31,7 @@ export const charactersPl: CharacterText[] = [
       'Duch zamordowanego członka domu Hargrave. Młody mężczyzna ubrany w strój z innej epoki, pachnący dymem i popiołem.',
     background:
       'Byłeś mieszkańcem Domu Hargrave wiele dekad temu, a teraz jesteś duchem, jesteś martwy. W rzeczy samej, spotkał Cię przedwczesny koniec w wyniku zdrady. Pojawienie się potomka zdrajcy w Londynie zbudziło Cię, i przykowało do Domu Hargrave, który będziesz nawiedzać dopóki nie dokonasz zemsty. W międzyczasie znów oddajesz się do brudnej pracy wykonywanej przez Dom Hargrave, a ci nowi Łowcy z pewnością mogliby skorzystać z Twojej pomocy. Przy odrobinie wysiłku udaje Ci się zgromadzić energię potrzebną do tymczasowego wyswobodzenia się ze swoich spektralnych więzów by znów spacerować po ulicach Londynu.',
-    conditions: ['Panta Rei'],
+    conditions: [''],
     masks: [
       {
         category: 'Maska Przeszłości',
@@ -39,7 +39,7 @@ export const charactersPl: CharacterText[] = [
           { name: 'Opowiedz retrospekcję z czasów, gdy żyłeś, pokazującą jak walczyłeś i niszczyłeś potworne stwory w imieniu Domu Hargrave.', masked: true },
           { name: 'Opowiedz retrospekcję z czasów, gdy żyłeś, pokazującą intymny moment z Łowcą, który ostatecznie Cię zdradził. Nazwij go.', masked: true  },
           { name: 'Opowiedz retrospekcję z czasów, gdy żyłeś, pokazującą nemezis Domu Hargrave w tamtych dniach.', masked: true  },
-          { name: 'Opowiedz retrospekcję pokazującą, jak Łowca, który ostatecznie Cię zdradził, związał się z nemezis Domu Hargrave.' },
+          { name: 'Opowiedz retrospekcję pokazującą, jak Łowca, który ostatecznie Cię zdradził, związał się z nemezis Domu Hargrave.', masked: true },
           { name: 'Opowiedz retrospekcję pokazującą zdradę.' },
           { name: 'Opowiedz retrospekcję pokazującą, jak zdrada doprowadziła do Twojej śmierci.' },
           { name: 'Prowadzący opowiada scenę w czasach współczesnych, w której widzimy potomka Łowcy, który Cię zdradził. Nazwij go.' },
@@ -104,7 +104,7 @@ export const charactersPl: CharacterText[] = [
         category: 'Maska Przeszłości',
         masks: [
           { name: 'Opowiedz retrospekcję z czasów, gdy byłeś w łonie matki, pokazującą, że już wtedy ciemne byty były tobą zainteresowane.', masked: true },
-          { name: 'Opowiedz retrospekcję z dzieciństwa pokazującą pierwszą okazję, gdy spotkałeś ciemną istotę.' },
+          { name: 'Opowiedz retrospekcję z dzieciństwa pokazującą pierwszą okazję, gdy spotkałeś ciemną istotę.', masked: true },
           { name: 'Opowiedz retrospekcję z młodości pokazującą twoje pierwsze spotkanie seksualne z ciemną istotą.' },
           { name: 'Opowiedz retrospekcję z młodości pokazującą czas, gdy wykorzystałeś swoje nadprzyrodzone zdolności do samolubnych celów.' },
           { name: 'Opowiedz retrospekcję z młodości pokazującą, gdy pierwszy raz spotkałeś przywódczynię Sabatu. Nazwij ją.' },
@@ -132,7 +132,7 @@ export const charactersPl: CharacterText[] = [
       'Trzydziesto-kilku letni, słynny odkrywca. Samouwielbiający się i słusznie arogancki. Zawsze nosi swój korkowy kapelusz i buty do jazdy konnej.',
     background:
       'Urodziłeś się wśród fantastycznego bogactwa i przywilejów. Mógłbyś spędzać dnie rozpieszczany przez luksus, bez niczego pilniejszego niż decydowanie, co włożyć na wieczorny obiad. Ale wybrałeś inne życie; wybrałeś służbę swojej królowej. Wykorzystałeś swoje bogactwo i koneksje, by odkrywać świat, by opisywać nieznane terytoria. I teraz masz pasmo górskie nazwane twoim imieniem — odpowiedni zaszczyt, zważywszy, że górujesz nad innymi Brytyjczykami. Twoja siła, twój intelekt, twoja przebiegłość — żaden nie może im dorównać. Żaden oprócz... Mistrzyni Zbrodni. Mistrzyni, która nieustannie knuje przeciwko Jej Królewskiej Mości, której umysł i zasoby przewyższają twoje własne. Sprostałeś każej próbie, którą bogowie przed tobą postawili, ale Mistrzyni to coś zupełnie innego. A twoja nowa praca, twoja praca z Domem Hargrave, jest z nią w jakiś sposób połączona. Spędzasz dni i noce eksplorując prawdziwe serce ciemności — potwory, które skradają się po ulicach Londynu — ale żaden nie jest tak potworny jak twój przeciwnik, ten, który siedzi po drugiej stronie szachownicy. Czy Wielka Brytania wciąż będzie stała, gdy wielka gra dobiegnie końca?',
-    conditions: ['Przeklęta głowa pigmeja'],
+    conditions: ['Przeklęta głowa pigmeja', 'Kompromitujące zdjęcia'],
     masks: [
       {
         category: 'Maska Przeszłości',
@@ -340,6 +340,16 @@ export const charactersPl: CharacterText[] = [
     background:
       "Prostytyka z Limehouse. Bardzo w guście Sikha. To ona wpuściła do palarni opium Zmorę z Limehouse.",
     traits: ['Czułe objęcia','Wielka'],
+    },
+    {
+    id: 'joseph-bazalgette',
+    name: 'Sir Joseph Bazalgette',
+    occupation: 'inżynier budownictwa',
+    description:
+      'Bujne bokobrody. Spokojny i pewny siebie. Zawsze nosi przy sobie notes.',
+    background:
+      "Błyskotliwy inżynier, który przeobraził infrastrukturę Londynu, tworząc pierwszy w mieście kompleksowy system podziemnej kanalizacji. Jego dzieło uchroniło Londyn przed powrotem Wielkiego Smrodu z 1858 roku.",
+    traits: ['Pewny siebie', 'Racjonalny', 'Oddany'],
     },
     
     // Creature of Cremorne Gardens

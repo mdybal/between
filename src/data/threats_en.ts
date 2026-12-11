@@ -30,18 +30,16 @@ export const threatsEn: ThreatText[] = [
     description:
       'Theodora Brathwaite is pondering an enormous map of London mounted to the study wall. There are brass pins shaped like daggers marking out various places in the city, locations important for some grand scheme (one might notice a pin on Hargrave House). Suddenly she stands up, crosses the room, and plunges one of the brass daggers into Buckingham Palace',
     knownFacts: [
-            '1844: Mrs. Brathwaite arrives in London at age twenty-six. She goes on a buying spree, snapping up real estate and businesses that will later be the foundation of her vast fortune. She is the toast of London, and scandalous rumors suggest the young Queen Victoria has taken her as a lover',
+            '1834: Theodora is captured by the Royal Navy at age sixteen. She is already known as the legendary Pirate Queen of Barbuda, and her capture is considered a significant victory for the British Empire. A young Princess Victoria, enchanted by stories of the Pirate Queen, intercedes on Theodora’s behalf and wins her freedom. Theodora turns her skills (and ships) to legitimate enterprise after that. ',
+            '1844: Mrs. Brathwaite arrives in London at age twenty-six. She goes on a buying spree, snapping up real estate and businesses that will later be the foudation of her vast fortune. She is the toast of London, and scandalous rumors suggest the young Queen Victoria has taken her as a lover',
+            '1857: Mrs. Brathwaite becomes famous (again) for the masquerade parties she throws at Brathwaite Hall - events that are now legendary for the debauchery on offer. Queen Victoria, having embraced a program of morality and piety for her subjects, threatens to seize Brathwaite Hall if the gatherings continue, angering Mrs. Brathwaite and creating a schism between them',
+            '1861: Mrs. Brathwaite attempts to stop a particular import tax from being set; the tax will cost her businesses a lot of money. She ably manipulates Parliament and is on the cusp of victory when Queen Victoria’s meddling behind the scenes renews the vigor of those who support the tax, and it becomes law. '
     ],
     questions: [
       {
         question: 'How does the Mastermind intend to destroy the Crown? (Complexity: 8)',
       }
     ],
-    mask: {
-      title: 'The Mask of the Architect',
-      description:
-        'A finely crafted brass mask adorned with intricate engravings and a single, unblinking eye. It is said to grant the wearer insight into hidden truths, but at a cost.',
-    },
   },
   {
     id: 'james-street-ghost',
@@ -92,6 +90,7 @@ export const threatsEn: ThreatText[] = [
       },
       {
         question: 'Who is perpetrating the hoax and why? (Complexity: 4)',
+        answer: 'The fish-man never existed, but neither did Abigail Simpson, Thomas Simpson daugther. Abigail is a siren, that hypnotized old Thomas and Abel, and donned the costume to sell the Cremorne Gardens to Lady Brathwaite. Convinced by Ludwig, she joined Hargrave House.'
       },
     ],
     mask: {
@@ -132,6 +131,33 @@ export const threatsEn: ThreatText[] = [
         question: 'What circumstances will cause someone photographed by the camera to disappear? (Complexity: 8)',
       },
     ],
+  },
+  {
+    id: 'sally-no-face',
+    name: 'Sally No-Face',
+    description:
+      `A washerwoman named Clara Yarborough who was found dead in a hallway of her tenement house in Whitechapel. Her face had been carefully removed. This is the third such crime this month—the other two victims, Edward Clive and Dolly Merryweather, also lived in Whitechapel.<br>
+      People are already saying it’s old Sally No Face who’s doing it, but Sally No-Face is just a legend; children have been singing her song in the streets for as long as anyone can remember:<br>
+      <p>
+      <i>Poor old Sally, trapped in a fire<br>
+      her looks burned up without a trace<br>
+      If you’re lovely, with fate most dire<br>
+      she’ll come and take your lovely face!</p>`,
+    questions: [
+      {
+        question: 'Where is the killer hiding? (Complexity: 4)'
+      },
+      {
+        question: 'How is the killer choosing their victims? (Complexity: 6)'
+      },
+      {
+        question: 'What is the true identity of the killer, and what drove them to this madness? (Complexity: 8)'
+      },
+    ],
+    mask: {
+      title: 'The Mask of Beauty',
+      description:'Each Hunter narrates a flashback to a time when they felt truly beautiful',
+    },
   },
 ]
 

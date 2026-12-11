@@ -30,7 +30,7 @@ export const charactersEn: CharacterText[] = [
       'A ghost of a murdered member of the Hargrave House. A young man dressed in period clothing and smelling of smoke and ash.',
     background:
       'You were a resident of Hargrave House many decades ago, but now, ghosty-ghost, you’re dead. In fact, you met an untimely end as the result of a betrayal by one of your contemporaries. The arrival of the traitor’s descendant in London has awakened you, restless spirit, and anchored you to Hargrave House, which you’ll haunt until you can exact your revenge by destroying said descendant. In the meantime, you find yourself drawn yet again to the dark work done by Hargrave House, and these new Hunters could certainly use your help. You might even be able to summon the energy needed to temporarily slip your spectral bonds and stalk the streets of London once again.',
-    conditions: ['Panta Rei'],
+    conditions: [''],
     masks: [
       {
         category: 'The Mask of The Past',
@@ -38,7 +38,7 @@ export const charactersEn: CharacterText[] = [
           { name: 'Narrate a flashback to when you were alive that shows you battling and destroying a monstrous threat on behalf of Hargrave House.', masked: true },
           { name: 'Narrate a flashback to when you were alive that shows you having an intimate moment with the Hunter who would eventually betray you. Name them.', masked: true },
           { name: 'Narrate a flashback to when you were alive that shows Hargrave House’s chief nemesis during those days.', masked: true },
-          { name: 'Narrate a flashback showing how the Hunter who would eventually betray you fell in with Hargrave House’s nemesis.' },
+          { name: 'Narrate a flashback showing how the Hunter who would eventually betray you fell in with Hargrave House’s nemesis.', masked: true },
           { name: 'Narrate a flashback showing the betrayal.' },
           { name: 'Narrate a flashback showing how the betrayal resulted in your death.' },
           { name: 'The Keeper narrates a scene in the present-day in which we see the descendant of the Hunter who betrayed you. Name them.' },
@@ -103,7 +103,7 @@ export const charactersEn: CharacterText[] = [
         category: 'The Mask of The Past',
         masks: [
           { name: 'Narrate a flashback to the time when you were in your mother’s womb that shows, even then, dark entities were interested in you.', masked: true },
-          { name: 'Narrate a flashback to your childhood that shows the first time you encountered a dark entity.' },
+          { name: 'Narrate a flashback to your childhood that shows the first time you encountered a dark entity.', masked: true },
           { name: 'Narrate a flashback to your young adulthood that shows your first sexual encounter with a dark entity.' },
           { name: 'Narrate a flashback to your young adulthood that shows a time when you used your supernatural affinities for selfish purposes.' },
           { name: 'Narrate a flashback to your young adulthood that shows when you first met the leader of the coven. Name them.' },
@@ -131,7 +131,7 @@ export const charactersEn: CharacterText[] = [
       'In late 30s and already legendary explorer. Self-important, righteously arrogant. Always wears his cork hat and raiding boots.',
     background:
       "You were born into a world of fantastic wealth and privilege. You could have spent your days cosseted by luxury, with nothing more pressing than deciding what to wear to that evening’s dinner party. But you chose a different life; you chose to serve your queen. You leveraged your wealth and connections to explore the world, to chart unknown territory. And now you have a mountain range named after you—a fitting honor, considering you tower over other Britons. Your strength, your intellect, your cunning—none can match it. None except… the Mastermind. The Mastermind, who plots ceaselessly against Her Majesty, whose mind and resources dwarf your own. You have conquered every trial the gods have placed before you, but the Mastermind is something altogether different. And your new work, your work with Hargrave House, is connected to them in some way. You spend your days and nights exploring the true heart of darkness—the monsters that stalk the streets of London—but none are so monstrous as your opponent, the one who sits on the other side of the chessboard. Will Great Britain still be standing when the grand game is over?",
-    conditions: ['cursed Pygmy head'],
+    conditions: ['cursed Pygmy head','compromising photos'],
     masks: [
       {
         category: 'The Mask of The Past',

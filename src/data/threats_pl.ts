@@ -33,7 +33,10 @@ export const threatsPl: ThreatText[] = [
     description:
       'Theodora Brathwaite studiuje ogromną mapę Londynu zamontowaną na ścianie gabinetu. Mosiężne szpilki w kształcie sztyletów zaznaczają różne miejsca w mieście, lokalizacje ważne dla jakiegoś wielkiego planu (można zauważyć szpilkę na Domu Hargrave\'a). Nagle wstaje, przemierza pokój i wbija jeden z mosiężnych sztyletów w Pałac Buckingham.',
     knownFacts: [
+            '1834: Szesnastoletnia Theodora zostaje pojmana przez Królewską Marynarkę Wojenną. Jest już znana jako legendarna Królowa Piratów z Barbudy, a jej schwytanie uchodzi za znaczące zwycięstwo Imperium Brytyjskiego. Młoda księżniczka Wiktoria, oczarowana opowieściami o Królowej Piratów, wstawia się za Theodorą i wyjednuje jej wolność. Od tej pory Theodora wykorzystuje swoje umiejętności (i statki) w legalnych przedsięwzięciach.',
             '1844: Pani Brathwaite przybywa do Londynu w wieku dwudziestu sześciu lat. Rzuca się w wir zakupów, wykupując nieruchomości i przedsiębiorstwa, które później staną się fundamentem jej ogromnej fortuny. Jest ozdobą londyńskich salonów, a skandaliczne plotki sugerują, że młoda królowa Wiktoria wzięła ją sobie za kochankę.',
+            '1857: Pani Brathwaite (ponownie) zdobywa sławę dzięki balom maskowym, które wydaje w Brathwaite Hall — wydarzeniom, które dziś są legendarne z powodu oferowanej tam rozpusty. Królowa Wiktoria, która przyjęła program moralności i pobożności dla swoich poddanych, grozi przejęciem Brathwaite Hall, jeśli zgromadzenia nie ustaną, co rozgniewało panią Brathwaite i doprowadziło do rozłamu między nimi.',
+            '1861: Pani Brathwaite próbuje powstrzymać wprowadzenie pewnego cła importowego, które kosztowałoby jej przedsiębiorstwa mnóstwo pieniędzy. Zręcznie manipuluje Parlamentem i jest o krok od zwycięstwa, gdy zakulisowe działania królowej Wiktorii dodają sił zwolennikom cła i staje się ono prawem.',
     ],
     questions: [
       {
@@ -70,6 +73,7 @@ export const threatsPl: ThreatText[] = [
       },
       {
         question: 'Gdzie znajduje się gniazdo wampira? (Złożoność: 4)',
+        answer: `Wampir ma trzy różne kryjówki w starych, rzymskich tunelach pod palarnią opium, szkołą w Limehouse i barem Dog & Whistle. Nie może swobodnie przemieszczać się między nimi z powodu budowy kanałów Bazalgette'a. Krew zachowuje się dziwnie, gdy Zmora jest w pobliżu.`,
       },
     ],
     mask: {
@@ -90,6 +94,7 @@ export const threatsPl: ThreatText[] = [
       },
       {
         question: 'Kto stoi za mistyfikacją i dlaczego? (Złożoność: 4)',
+        answer: `Rybi człowiek nigdy nie istniał, ale nie istniała też Abigail Simpson, córka Thomasa Simpsona. Abigail jest syreną, która zahipnotyzowała starego Thomasa i Abla, po czym przywdziała kostium, by sprzedać Ogrody Cremorne lady Brathwaite. Przekonana przez Ludwiga, dołączyła do Domu Hargrave'a.`
       }
     ],
     mask: {
@@ -132,6 +137,34 @@ export const threatsPl: ThreatText[] = [
         question: 'Jakie okoliczności sprawią, że osoba sfotografowana tym aparatem zniknie? (Złożoność: 8)',
       },
     ],
+  },
+  {
+    id: 'sally-no-face',
+    name: 'Sally Bez Twarzy',
+    description:
+      `Praczka Clara Yarborough została znaleziona martwa w korytarzu swojej kamienicy czynszowej w Whitechapel. Jej twarz została starannie usunięta. To już trzecia taka zbrodnia w tym miesiącu — pozostałe dwie ofiary, Edward Clive i Dolly Merryweather, również mieszkały w Whitechapel.<br>
+      Ludzie już mówią, że to sprawka starej Sally Bez Twarzy, ale Sally Bez Twarzy to tylko legenda; dzieci śpiewają o niej na ulicach, odkąd ktokolwiek sięga pamięcią:<br>
+      <p>
+      <i>Biedna Sally — w ogniu cała,<br>
+      jej uroda poszła w żar.<br>
+      Jeśliś piękna — strzeż się, mała,<br>
+      przyjdzie zabrać piękną twarz!</p>`,
+    questions: [
+      {
+        question: 'Gdzie ukrywa się zabójca? (Złożoność: 4)'
+      },
+      {
+        question: 'Jak zabójca wybiera swoje ofiary? (Złożoność: 6)'
+      },
+      {
+        question: 'Kim naprawdę jest zabójca i co doprowadziło go do tego szaleństwa? (Złożoność: 8)'
+      },
+    ],
+    mask: {
+      title: 'Maska Piękna',
+      description:
+        'Każdy Łowca opowiada retrospekcję z chwili, gdy czuł się naprawdę piękny.',
+    },
   },
 ]
 

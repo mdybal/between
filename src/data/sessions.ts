@@ -36,4 +36,10 @@ export const sessions: SessionBase[] = [
     date: '2026-10-13',
     npcIds: ['mr-figgs', 'beulah-thrum', 'greco', 'abel-knox','theodora-brathwaite', `abigail-simpson`, `simon-piedmont`,`rodney-walters` ],
   },
+  {
+    id: 'session-05',
+    sessionNumber: 5,
+    date: '2026-11-29',
+    npcIds: ['abigail-simpson', 'thomas-simpson', 'simon-piedmont', 'abel-knox', 'theodora-brathwaite', 'sun-mask', 'chen-bao', 'beulah-thrum', 'penelope-levy', 'irma-thicket', 'lawrence-chesterfield', 'patrick-figgs', 'obert-figgs', 'hortencia-figgs'],
+  },
 ]

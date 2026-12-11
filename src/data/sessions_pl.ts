@@ -325,6 +325,117 @@ export const sessionsPl: SessionText[] = [
       },
     ],
   },
+  {
+    id: 'session-05',
+    title: 'Pieśń Syreny i Szafirowy Sygnet',
+    summary:
+      `Zagadka Stwora z Cremorne Gardens pęka: nie było Trytona, był kostium – a w nim syrena. Abigail Simpson hipnozą zacierała ślady i za plecami Thomasa Simpsona szykowała sprzedaż ogrodów Theodorze Brathwaite. Wypowiedziana prawda zrywa więź Ludwiga z syreną, zostawiając mu złamane serce. W szafirowym pokoju Ludwig i Singh rozbijają transakcję, a Lord Richard wynosi z Societas Obscura prawdziwy fragment steli z wizerunkiem Aparatu Wheatleya. Syrena zamieszkuje w Hargrave House. Kolejne dni przynoszą nowe cienie: kobiety bez twarzy w Whitechapel, chłopiec-kot, nazbyt rozgorączkowany profesor i Obert Figg na usługach Theodory. Łowcy postanawiają, że następnym razem uderzą wprost w nią.`,
+    scenes: [
+      {
+        label: 'Łuski pod kostiumem',
+        phase: 'Dusk',
+        prose: [
+          `Zmierzch zastał Łowców nad stołem zasłanym notatkami. Sprawa Stwora z Cremorne Gardens wyglądała na zgrabną mistyfikację – tran, guma i chciwość – lecz kostium skrywał głębszą prawdę. Świecące oczy pod promenadą. Świadkowie budzący się na końcu mola z pustką w miejscu wspomnień. Abel Knox, jednooki harpunnik, dwukrotnie pchnięty ku nurtom Tamizy. Hipnoza tak czysta mogła mieć tylko jedno źródło. Syrenę.`,
+          `Liścik z płaszcza Beluah zdradzał, że Simon romansuje z Abigail. Kłótnia podsłuchana przez żywopłot nabrała sensu: Thomas Simpson chciał schwytać Trytona i wystawiać go za opłatą, a Abigail sprzeciwiała się – bo to ona była Trytonem. Nie była też jego córką; omotała starca i udawała dziecko, którego nigdy nie miał. Legenda podnosiła wartość ogrodów, a kupczynią była Theodora Brathwaite.`,
+          `By wypowiedzieć prawdę, każdy sięgnął do dnia, w którym był szczęśliwy:
+<ul>
+<li> <strong>Ludwig</strong> wysiadał na berlińskim peronie, u progu wymarzonego kolegium, a nad dachami unosił się czerwony balon.</li>
+<li> <strong>Lord Richard</strong> stał na mównicy Royal Explorers Club wśród trofeów z wyprawy ku źródłom Nilu.</li>
+<li> <strong>Singh</strong> w klubie dżentelmenów odebrał telegram o śmierci ojca-maharadży i rzekł: <em>„Panowie, dzisiaj ja stawiam"</em></li>
+<li> <strong>Sir George</strong>, młody mag z XVII wieku, ujrzał w misie rtęci niemy obraz króla Jakuba. <em>Następnym razem</em>, obiecał sobie, <em>wywołam dźwięk.</em></li></ul>`,
+          `Prawda została wypowiedziana: Abigail Simpson jest syreną, która chciała sprzedać Cremorne Gardens Theodorze po jak najwyższej cenie.`
+        ],
+      },
+      {
+        label: 'Zerwana nić',
+        phase: 'Night',
+        prose: [
+          `W tej samej chwili Ludwig zgiął się wpół. Więź z Abigail, którą sam zadzierzgnął rytuałem, pękła, zostawiając zimną, fizyczną pustkę. Ostatnie jej echo podsunęło mu obraz: palarnia opium, kotara, spod niej żółty trzewiczek Abigail – a obok Człowiek w Słonecznej Masce.`,
+          `Łowcy się rozdzielili. Ludwig i Singh ruszyli do palarni Chen Bao, gdzie Ludwig pozostawił syrenę i skonfrontować się z nią. Lord Richard i bezcielesny tej nocy Sir George poszli tropem Aparatu Wheatleya i zaginionej Penelope Levy – do Societas Obscura, klubu, w którym fotografowano rzeczy, których fotografować nie należało.`
+        ],
+      },
+      {
+        label: 'Szafirowy pokój',
+        phase: 'Night',
+        prose: [
+          `Gdy Ludwig nie znalazł Abigail w pokoju, w którym ją zostawił - od razu domyślił się gdzie mogła zniknąć. Wskazał Singhowi zasłony jednej z lóż. Singh odsunął kotarę ostrzem z laski. W dymie siedział Człowiek w Słonecznej Masce.`,
+          `<em>„Ach, mój ulubiony jasnowidzący Ludwig”</em> – powitał go. – <em>„Twoja oblubienica miała inne sprawy do załatwienia. Czy chcecie do niej dołączyć?”.</em> Dym ułożył się w kształt syreny. Gdy Łowcy mrugnęli, siedzieli nagle w szafirowym pokoju, naprzeciw Abigail i Theodory Brathwaite pochylonych nad aktem sprzedaży ogrodów.`,
+          `Ludwig, ze złamanym sercem wypisanym na twarzy, mówił, że oddając się Theodorze, syrena zamienia jedną niewolę na drugą. Pióro zawisło nad papierem. Pierwszy raz Łowcy zobaczyli, jak Theodora traci panowanie nad sobą. Do pokoju wszedł jej sługa Higgins – szkielet w brązowym garniturze, o końskiej twarzy – i zacisnął kościste palce na ramieniu Ludwiga.`,
+          `Singh zachował zimną krew i wsunął mu do poszetki swój wybuchowy zegarek. Detonacja sprawiłą, że pokój zaczął się zapadać jak woda spływająca z wanny, a eksplozja rozpłaszczyła Higginsa. Theodora zasłoniła się dłonią – i błysnął na niej rodowy sygnet rodziny Singha. Singh poczuł nie to, że go ukradła, lecz że do niej należy.`,
+          `W palarni Człowiek w Słonecznej Masce westchnął urażony: <em>„Przygotowywałem tu atmosferę przez cały wieczór. A jak poszły negocjacje?”</em>`
+        ],
+      },
+      {
+        label: 'Malowane drzwi',
+        phase: 'Night',
+        prose: [
+          `Drzwi do Societas Obscura, nieopodal Parlamentu, okazały się namalowane na murze. George zanurzył się w farbę, drżąc, że po drugiej stronie czeka Pustka, która pochłonęła Penelope. Przeszedł – lecz wędrówka przez tynk trwała zaskakująco długo. Znalazł jednak ukryty zamek i wpuścił do środka towarzysza.`,
+          `Klub był przybytkiem dekadencji: pokój afrykański z możnymi przebranymi w lamparcie skóry, sztuczna dżungla, fotografie, od których w przyzwoitym domu mdlano. Lord nie wyszedł stamtąd bez szwanku – po Londynie krążą odtąd zdjęcia zdolne zrujnować jego reputację. Ale w pokoju egipskim, wśród tekturowych kolumn i wypchanego wielbłąda, oko odkrywcy wyłowiło fragment prawdziwej, staroegipskiej steli. Wśród hieroglifów wyryto Aparat Wheatleya. Butelka wina i talent do zajmowania sobą uwagi wystarczyły, by kamień wyjechał z klubu pod płaszczem.`,
+          `Rozgadany winem szlachcic zdradził mu jeszcze, że po balu maskowym wydanym przez Theodorę w 1857 roku doszło do schizmy między nią a królową Wiktorią. Od tamtej nocy Królowa obrała kurs na pietyzm, a obie kobiety stały się wrogami.`,
+          `Sir George tymczasem przesuwał się przez ściany i patrzył. Podglądanie było jego słabością od zawsze – a tej nocy oddał się jej bez reszty.`
+        ],
+      },
+      {
+        label: 'Syrena pod dachem Hargrave',
+        phase: 'Dawn',
+        prose: [
+          `W palarni zapadła decyzja: Abigail nie zostanie ukarana, lecz stanie się sojuszniczką. Ludwig dotknął jej twarzy i nie poczuł niczego. Syrena przyrzekła odpowiedzieć na wezwanie domu, a Człowiek w Słonecznej Masce oznajmił, że ma wobec Łowców dług, po czym zaciągnął się fajką i zasnął.`,
+          `Sprawa Cremorne Gardens została zamknięta. Do Hargrave House dołączyła syrena.`,
+          `Dni płynęły ospale. Przy śniadaniach krzątała się nowa gosposia, Irma Thicket – nikt nie pamiętał, kto ją sprowadził.`
+        ],
+      },
+      {
+        label: 'Dziewczyna bez twarzy',
+        phase: 'Day',
+        prose: [
+          `<em>„Znowu się zaczęło”</em> – powitała Ludwiga Chen. W Whitechapel dzieci skaczące w klasy śpiewały wyliczankę o Sally No Face. Praczkę Clarę znaleziono z twarzą wyciętą starannie jak przez chirurga; plotka mówiła o dwóch, może trzech podobnych ofiarach. Ludwig postanowił odwiedczić swą uczelnię i zasięgnąć języka u tamtejszych lekarzy`,
+          `W katedrze chirurgii powitał go dr Aleksander Van Cleef, profesor anatomii i dawny chirurg – urażony jednak, że uczeń go zaniedbał. Ludwig zaprosił go na przeprosiny do palarni. Przy cygarach Singha profesor rozluźniał się z każdym kłębem dymu.`,
+          `<em>„Mój drogi Ludwigu, wszyscy w środowisku medycznym słyszeli już o tej sprawie”</em> – rzekł z ożywieniem, które nie przystoiło tematowi. „Zdjęcie twarzy wymaga rzadkiej wprawy i odpowiednich narzędzi. I wygląda na to, że jest tylko jedno miejsce, gdzie można je zdobyć.” Wręczył Ludwigowi zaproszenie na zamknięty pokaz narzędzi chirurgicznych w Crystal Palace – instrumentów z Dalekiego Wschodu, sprowadzonych pierwszy raz od dwóch dekad, odkąd Królowa obłożyła je cłami w wojnie z Theodorą.`
+        ],
+      },
+      {
+        label: 'Gniazdo na kominie',
+        phase: 'Day',
+        prose: [
+          `Najstarsza sprawa Hargrave House – rodzina Figgów – domagała się zamknięcia. Lord Richard i Singh odwiedzili sierociniec Lawrence'a Chesterfielda; kilka funtów i garść sztucznej biżuterii rozwiązały dzieciom języki. Wszyscy kojarzylli „dziwnego chłopca”. Odkąd zamknęli jego ojca, przeniósł się na północ od Tamizy, małemu Tomowi odgryzł ucho i mieszkał przez jakiś czas w wielkim gnieździe na kominie fabryki bawełny – lecz w zeszłym tygodniu się wyniósł.`,
+          `Patrick nie uważał się już za ptaka. Martwe szczury, barłóg z ubrań i rękawiczki z pazurami podpowiadały, że jest teraz kotem. Łowcy uznali też, że Obert wybiera ofiary w czerwieni, odurza je opium dostarczanym przez Theodorę i pekluje fragmenty ich ciał. Hortencia zaś utraciła niewinność, a może ukochanego sprzed ślubu z Titusem. Łowczy z Hargrave House coraz ciaśniej otaczali swe cele, ale zwierzyna nadal była niebezpieczna.`
+        ],
+      },
+      {
+        label: 'Ramię z epoletami',
+        phase: 'Dusk',
+        prose: [
+          `Ludwig zapytał sprzątającego Singha, czy tęskni za czasami, gdy był panem. <em>„Lepiej tego nie roztrząsać, bo serce może pęknąć”</em> – odparł Singh.`,
+          `W saloniku Beulah płakała nad fotografią: <em>„Moja Penelope odchodzi.”</em> Na zdjęciu z Aparatu Wheatleya Penelope stała dalej niż przedtem, a w rogu pojawiło się ramię w oficerskim mundurze z epoletami. Lord Richard był pewien, że to jego własny mundur. Rozważał, czy nie wejść w zdjęcie. Może nie dzisiaj. Penelope nie należy już do tego świata – lecz dopóki jest na fotografii, można ją odnaleźć.`,
+          `Sir George chciał spłatać niewielkiego psikusa Irmie, nowej kucharce, ale schody do kuchni posypano solą. Ukazał się jej więc jako głowa na półmisku. Irma krzyknęła, lecz tacy nie upuściła. <em>„Wariaci”</em> – mruknęła. – <em>„Sami wariaci”.</em>`
+        ],
+      },
+      {
+        label: `Sen o Moc'hu`,
+        phase: 'Night',
+        prose: [
+          `By uchwycić prawdę o Figgach, Łowcy zajrzeli w oczy świńskiemu bogu. Każdemu przyśnił się Moc'h i ofiara, a sny splątały się ze sobą. W jednym dziedzic wracający na tron ojca musiał złożyć dziecko w ofierze krwawemu bogu – <em>zjedliśmy to dziecko.</em> W innym Moc'h werbował śniącego, a potem rozszarpywał go nad sercem na srebrnej tacy, zostawiając tylko wstyd. W trzecim trwało polowanie na tygrysa, prastarą postać boga, którego głowa trafiła do Londynu.`,
+          `Po przebudzeniu wiedzieli, gdzie szukać Hortencii Figg. Mogli ją pojmać albo zniszczyć.`
+        ],
+      },
+      {
+        label: 'Szafirowa rękawiczka',
+        phase: 'Night',
+        prose: [
+          `Tej nocy powóz z szyldem <em>Figg's Pigs</em>, z którego kapała krew, zatrzymał się w blasku latarni pod Parlamentem. Powoził Obert Figg. Obok stanął drugi powóz i wysunęła się z niego dłoń w szafirowej rękawiczce.`,
+          `<em>„Dobry znajomy twojej matki służył mi wiernie”</em> – odezwała się Theodora – <em>„lecz ostatnio straciłam jego usługi. W zamian twój bóg będzie miał dużo więcej okazji”.</em>`,
+          `Obert się zgodził.`
+        ],
+      },
+      {
+        label: 'Pokój Trofeów',
+        phase: 'Night',
+        prose: [
+          `Łowcy zostali w domu i urządzili Pokój Trofeów: egipska stela, kły słonicy, kostium i płetwa Trytona, głowy pigmejów – obok pamiątek po dawnych łowcach. Szczęka z 1525 roku, którą Thomas Stapleton wyrwał wampirowi, Annie Boleyn. Stopiony krucyfiks po nieudanym egzorcyzmie Edwarda VI. Harfa zwiastująca śmierć, którą Ravena Silverthang pokonała Królową Wróżek – zanim sama, upojona potęgą, musiała zostać powstrzymana przez innych łowców. Każde trofeum było zwycięstwem. Niektóre były również nagrobkiem.`,
+        ],
+      },
+    ],
+  },
 ]
 
 /**
