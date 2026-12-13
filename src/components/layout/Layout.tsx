@@ -1,10 +1,22 @@
-import { Outlet } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
 import Footer from './Footer'
+
+// Reset window scroll on route change, otherwise a page opens at the previous
+// page's scroll offset (e.g. the Map header ends up hidden under the navbar).
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
 
 export default function Layout() {
   return (
     <div className="flex min-h-screen flex-col bg-stone-950 text-stone-200">
+      <ScrollToTop />
       <Navbar />
       <main className="flex-1">
         <Outlet />

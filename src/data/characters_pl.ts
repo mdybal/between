@@ -169,6 +169,16 @@ export const charactersPl: CharacterText[] = [
     traits: ['Bogata', 'Niebezpieczna', 'Z koneksjami'],
   },
   {
+    id: 'mr-higgins',
+    name: 'Mr. Higgins',
+    occupation: 'Lokaj',
+    description:
+      'Wysoki, chorobliwie chud, z pociągłą pozbawioną emocji twarzą. Zawsze ubrany w czarny frak i białą koszulę z wysokim kołnierzem.',
+    background:
+      'Pan Higgins to zaufany lokaj i ochroniarz Theodory Brathwaite. Z nieznanych powodów jest ślepo oddany swojej pracodawczyni i jest gotów wykonać każde jej polecenie.',
+    traits: ['Lojalny', 'Niebezpieczny', 'Cichy'],
+  },
+  {
     id: 'harold-beale',
     name: 'Harold Beale',
     occupation: 'mąż i ojciec',

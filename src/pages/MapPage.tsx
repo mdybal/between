@@ -17,8 +17,8 @@ const IMG_H = 4145
 
 // ─── Session ordering ─────────────────────────────────────────────────────────
 
-// Ordered list of session ids (index = chronological order) - sorted ascending by id
-const SESSION_ORDER = mapSessions.map((s) => s.id).sort()
+// Ordered list of session ids (index = chronological order) - mapSessions is already chronological
+const SESSION_ORDER = mapSessions.map((s) => s.id)
 
 function sessionIndex(sessionId: string): number {
   return SESSION_ORDER.indexOf(sessionId)
@@ -176,9 +176,13 @@ export default function MapPage() {
       const map = mapRef.current
       if (!map) return
 
-      const maxSelectedIdx = selected.size > 0
-        ? Math.max(...Array.from(selected).map(id => sessionIndex(id)))
-        : -1
+      // "Current" = the latest selected session that actually has entries of
+      // that kind, so a session with no player-visible POIs (or zones) doesn't
+      // dim everything else.
+      const latestIdxWith = (entries: { sessionId: string }[]) =>
+        Math.max(-1, ...entries.filter((e) => selected.has(e.sessionId)).map((e) => sessionIndex(e.sessionId)))
+      const maxPoiIdx = latestIdxWith(activePois)
+      const maxZoneIdx = latestIdxWith(activeZones)
 
       // ── POIs ──────────────────────────────────────────────────────────────
       poiRefsRef.current.forEach(({ id, marker }) => {
@@ -193,7 +197,7 @@ export default function MapPage() {
 
         const cfg = categoryConfigBase[entry.category]
         const isHighlighted = highlightId === id
-        const isCurrent = sessionIndex(entry.sessionId) === maxSelectedIdx
+        const isCurrent = sessionIndex(entry.sessionId) === maxPoiIdx
 
         if (isHighlighted) {
           marker.setIcon(makeHighlightIcon(entry.state === 'disabled' ? DISABLED_COLOR : cfg.color))
@@ -236,7 +240,7 @@ export default function MapPage() {
         }
 
         const isHighlighted = highlightId === id
-        const isCurrent = sessionIndex(entry.sessionId) === maxSelectedIdx
+        const isCurrent = sessionIndex(entry.sessionId) === maxZoneIdx
 
         if (isHighlighted) {
           poly.setStyle({ fillOpacity: 0.35, opacity: 1, weight: 3 })

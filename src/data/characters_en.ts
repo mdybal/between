@@ -167,6 +167,16 @@ export const charactersEn: CharacterText[] = [
       "She is a native of Montserrat, and a completely self-made woman, having built her vast fortune first as a pirate queen and later as a legitimate merchant. She arrived in London in her ate-20s, already fabulously wealthy.",
     traits: ['Wealthy', 'Dangerous', 'Connected'],
   },
+  {
+    id: 'mr-higgins',
+    name: 'Mr. Higgins',
+    occupation: 'Butler',
+    description:
+      'Tall and sickly thin, with a long, emotionless face. Always dressed in a black tailcoat and a white high-collared shirt.',
+    background:
+      "Mr. Higgins is Theodora Brathwaite's trusted butler and bodyguard. For reasons unknown, he is blindly devoted to his employer and ready to carry out any order she gives.",
+    traits: ['Loyal', 'Dangerous', 'Quiet'],
+  },
 
   // St James's Street Ghosts
   {

@@ -40,6 +40,14 @@ export const characters: CharacterBase[] = [
     imageUrl: '/img/characters/theodora-brathwaite.png',
     case: ['mastermind-conspiracy'],
   },
+  {
+    id: 'mr-higgins',
+    type: 'npc',
+    subtype: 'antagonist',
+    status: 'deceased',
+    imageUrl: '/img/characters/mr-higgins.png',
+    case: ['mastermind-conspiracy', 'cremorne-gardens'],
+  },
   // St James's Street Ghost
   {
     id: 'harold-beale',
@@ -161,6 +169,13 @@ export const characters: CharacterBase[] = [
     imageUrl: '/img/characters/big-bertha.png',
     case: ['limehouse-lurker']
   },
+  {
+    id: 'joseph-bazalgette',
+    type: 'npc',
+    subtype: 'neutral',
+    // TODO: add '/img/characters/joseph-bazalgette.png' once the portrait exists
+    case: ['limehouse-lurker']
+  },
 
   // Cremorne Gardens
   {
@@ -173,7 +188,7 @@ export const characters: CharacterBase[] = [
   {
     id: 'abigail-simpson',
     type: 'npc',
-    subtype: 'neutral',
+    subtype: 'ally',
     imageUrl: '/img/characters/abigail-simpson.png',
     case: ['cremorne-gardens']
   },
@@ -217,28 +232,28 @@ export const characters: CharacterBase[] = [
   {
     id: 'mr-figgs',
     type: 'npc',
-    subtype: 'neutral',
+    subtype: 'antagonist',
     imageUrl: '/img/characters/mr-figgs.png',
     case: ['figgs-pigs']
   },
   {
     id: 'hortencia-figgs',
     type: 'npc',
-    subtype: 'neutral',
+    subtype: 'antagonist',
     imageUrl: '/img/characters/hortencia-figgs.png',
     case: ['figgs-pigs']
   },
   {
     id: 'obert-figgs',
     type: 'npc',
-    subtype: 'neutral',
+    subtype: 'antagonist',
     imageUrl: '/img/characters/obert-figgs.png',
-    case: ['figgs-pigs']
+    case: ['figgs-pigs', 'mastermind-conspiracy']
   },
   {
     id: 'patrick-figgs',
     type: 'npc',
-    subtype: 'neutral',
+    subtype: 'antagonist',
     imageUrl: '/img/characters/patrick-figgs.png',
     case: ['figgs-pigs']
   },

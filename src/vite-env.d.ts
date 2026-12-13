@@ -13,3 +13,8 @@ interface ImportMetaGlobOptions {
   preprocess?: ( importer: string ) => string
   includeSubdirs?: boolean
 }
+
+declare module '*.imagemap' {
+  const data: import('@/data/imagemap').ImageMapExport
+  export default data
+}

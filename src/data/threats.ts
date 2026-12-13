@@ -48,7 +48,7 @@ export const threats: ThreatBase[] = [
     threatLevel: '4-5',
     status: 'active',
     firstEncountered: 'session-03',
-    clueImages: ['figgs01.png','figgs02.png','figgs03.png','figgs04.png','figgs05.png','figgs06.png'],
+    clueImages: ['figgs01.png','figgs02.png','figgs03.png','figgs04.png','figgs05.png','figgs06.png','figgs07.png','figgs08.png'],
     usedClues: ['']
   },
   {
@@ -57,7 +57,7 @@ export const threats: ThreatBase[] = [
     threatLevel: '3-5',
     status: 'active',
     firstEncountered: 'session-03',
-    clueImages: ['whateley01.png','whateley02.png'],
+    clueImages: ['whateley01.png','whateley02.png','whateley03.png'],
     usedClues: ['']
   },
   {
